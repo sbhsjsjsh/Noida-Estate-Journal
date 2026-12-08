@@ -65,6 +65,163 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: '162-sq-m-east-facing-plot-resale-sector-44',
+    primaryKeyword: '162 sq m east facing plot resale Sector 44',
+    relatedKeywords: [
+      'Sector 44 Noida residential plot rates 2026',
+      'Block A B C D F Sector 44 Noida kothi plots',
+      'Noida Authority Transfer Memorandum Sector 44',
+      'east facing plot vastu premium Sector 44 Noida',
+    ],
+    metaTitle: '162 Sq M East Facing Plot Resale Sector 44 Noida (2026)',
+    metaDescription:
+      'Check 162 sq m east facing plot resale Sector 44 Noida prices in 2026. Compare Block A to F rates, east-facing premium, FAR rules, and TM closing costs.',
+    h1: '162 Sq M East Facing Plot Resale Sector 44 Noida: 2026 Block Rates, Premium & Transfer Guide',
+    excerpt:
+      'A complete 2026 resale pricing and legal guide for 162 sq.m (~194 sq.yd) East-facing Noida Authority residential plots in Sector 44—covering Block A through F rates, construction FAR potential, and Transfer Memorandum costs.',
+    category: 'Plots & Land',
+    microMarket: 'Sector 44, Noida',
+    publishedAt: '2026-12-08',
+    updatedAt: '2026-12-08',
+    readTime: '8 min read',
+    featured: true,
+    author: {
+      name: 'Siddharth Chauhan',
+      role: 'Land & Infrastructure Researcher',
+    },
+    heroImage: '/images/sector_44_east_facing_plot_1796761715633.jpg',
+    heroImageAlt:
+      'Sunlit tree-lined East-facing residential kothi street and manicured luxury plot avenue in Sector 44 Noida at sunrise',
+    heroImageCaption:
+      'Fig. 1 - Mature tree-lined residential avenues and sunlit East-facing independent kothi plots in Sector 44 Noida.',
+    priceSnapshot: [
+      { label: '162 Sq.M East-Facing Rate', value: '₹4.40L – ₹5.40L / sq.m' },
+      { label: 'Total Resale Ticket Size', value: '₹7.15 Cr – ₹8.75 Cr' },
+      { label: 'East-Facing Vastu Premium', value: '+5% to +10% vs West/South' },
+      { label: 'Nearest Metro Interchange', value: 'Botanical Garden (5 min)' },
+    ],
+    sections: [
+      {
+        id: 'why-sector-44-162-sqm',
+        heading:
+          'Why a 162 Sq M East Facing Plot Resale Sector 44 Commands Peak Liquidity',
+        paragraphs: [
+          'Sector 44 holds a blue-chip position in Noida’s plotted real estate hierarchy—widely viewed as the closest Noida equivalent to South Delhi’s gated kothi colonies. Sitting directly off the Noida-Greater Noida Expressway and Dadri Main Road, residents reach the Botanical Garden Metro Interchange (Blue and Magenta Lines) in five minutes and cross the DND Flyway into South Delhi in under twelve minutes.',
+          'Within Sector 44’s residential blocks, a 162 sq m east facing plot resale Sector 44 sits right at the sweet spot of buyer affordability and independent living. At approximately 193.75 sq.yd (1,743 sq.ft plot area), 162 sq.m plots attract far wider end-user demand than ₹18–₹25 Cr 450 sq.m kothis—making East-facing 162 sq.m resale parcels among the fastest-closing land assets in Gautam Buddh Nagar.',
+        ],
+      },
+      {
+        id: 'sector-44-block-rates-2026',
+        heading:
+          'Sector 44 Noida Residential Plot Rates 2026: 162 Sq.M Block & Orientation Matrix',
+        paragraphs: [
+          'Resale pricing for 162 sq.m plots in Sector 44 varies sharply based on block positioning (Blocks A, B, C, D, and F), road width (9m, 12m, or 18m), and whether the plot is purely vacant land or carries an older livable kothi structure with a Noida Authority Completion Certificate. East-facing plots routinely command a 5% to 10% Vastu and morning-sunlight premium over South- or West-facing lanes, rising higher when paired with park-facing or corner geometry.',
+        ],
+        table: {
+          headers: [
+            '162 Sq.M Plot Profile (Sector 44)',
+            '2026 Rate Range (₹/sq.m)',
+            'Approx. Resale Ticket Size',
+            'Market Demand Profile',
+          ],
+          rows: [
+            [
+              'Regular Internal Lane (West / South)',
+              '₹4.10L – ₹4.55L',
+              '₹6.65 Cr – ₹7.35 Cr',
+              'Value-Driven Rebuild Buyers',
+            ],
+            [
+              'East-Facing Standard (12m Road)',
+              '₹4.40L – ₹4.85L',
+              '₹7.15 Cr – ₹7.85 Cr',
+              'Highest End-User Liquidity',
+            ],
+            [
+              'East-Facing Park / Wide 18m Road',
+              '₹4.75L – ₹5.15L',
+              '₹7.70 Cr – ₹8.35 Cr',
+              'HNI Family Kothi Buyers',
+            ],
+            [
+              'East-Facing Corner + Park (Select Blocks)',
+              '₹5.05L – ₹5.40L',
+              '₹8.20 Cr – ₹8.75 Cr',
+              'Ultra-Scarce Trophy Inventory',
+            ],
+          ],
+        },
+      },
+      {
+        id: 'construction-and-far-potential',
+        heading:
+          'Building Potential & Vastu Advantages of a 162 Sq.M East-Facing Plot',
+        paragraphs: [
+          'Under Noida Authority Residential Building Regulations, a 162 sq.m plot in Sector 44 supports generous vertical development—allowing an independent stilt parking level plus three full residential floors (subject to sanctioned FAR, ground coverage near 65%, and front/rear setback bylaws). Thoughtfully planned modern rebuilds on 162 sq.m plots typically yield 2,900 to 3,250 sq.ft of efficient covered living area along with dedicated stilt parking for three to four cars and a private lift shaft.',
+          'From a practical architectural standpoint, an East-facing orientation brings crisp morning sunlight directly into the front drawing room, master balcony, and front entrance while shielding primary glazing from harsh western afternoon heat during May–June NCR summers.',
+        ],
+        bullets: [
+          'Verify block-level street width: 12-metre and 18-metre internal roads in Blocks B, C, and F offer easier visitor parking than narrow 9-metre pockets.',
+          'Evaluate old-structure vs. vacant plot math: Older 1990s/2000s kothis often sell strictly at land value, yet an active Completion Certificate (CC) saves lakhs in Noida Authority time-extension penalties.',
+          'Check nearby commercial spillover: Confirm the plot sits comfortably inside a gated residential pocket away from school-pickup bottlenecks or high-footfall outer service roads.',
+        ],
+      },
+      {
+        id: 'tm-and-resale-checklist',
+        heading:
+          'Noida Authority Transfer Memorandum (TM) & Resale Checklist for Sector 44',
+        paragraphs: [
+          'All Noida Authority residential plots in Sector 44 operate on a 90-year leasehold title. Buying a 162 sq.m resale plot requires executing a formal Noida Authority Transfer Memorandum (TM) before registering the Transfer Deed at the Sector 33 Sub-Registrar office.',
+        ],
+        bullets: [
+          'Title Chain Audit: Inspect the original Noida Authority Allotment Letter, executed Lease Deed, Possession Letter, and every intermediate Transfer Deed up to the current seller.',
+          'One-Time Lease Rent & Completion Certificate: Confirm 100% one-time lease rent has been paid and verify the Noida Authority Functional / Completion Certificate to avoid accumulated non-construction penalties.',
+          'Transfer Charges & Statutory Stamp Duty: Budget for Noida Authority transfer charges (computed on current Authority sector allotment rate) plus 8% closing outlay (7% Gautam Buddh Nagar stamp duty + 1% registration fee, with a ₹10,000 female buyer rebate).',
+          'Bank Financing Verification: Leading public and private banks finance registered Sector 44 resale plots cleanly up to 70%–75% of the registered agreement value once the seller’s title chain and TM path are verified.',
+        ],
+        callout: {
+          title: 'Sector 44 Pricing Discipline Tip',
+          body: 'In mature luxury sectors like Sector 44, asking prices on property portals often sit 5%–8% above actual closed registry deals. Always benchmark against recent Block A–F Sub-Registrar Index-II transactions before placing a token.',
+        },
+      },
+    ],
+    faqs: [
+      {
+        question:
+          'What is the price of a 162 sq m east facing plot resale in Sector 44 Noida in 2026?',
+        answer:
+          'In 2026, a 162 sq.m (~194 sq.yd) East-facing residential plot in Sector 44 Noida typically resells between ₹7.15 Cr and ₹8.35 Cr (₹4.40 lakh to ₹5.15 lakh per sq.m), with rare East-facing corner or park-facing plots reaching up to ₹8.75 Cr.',
+      },
+      {
+        question:
+          'How many floors can be built on a 162 sq m plot in Sector 44 Noida?',
+        answer:
+          'Subject to current Noida Authority Residential Building Bylaws, permissible FAR, and setback compliance, a 162 sq.m plot generally accommodates stilt parking plus three full residential floors with a private elevator shaft.',
+      },
+      {
+        question:
+          'How much extra do East-facing plots cost in Sector 44 Noida?',
+        answer:
+          'East-facing residential plots in Sector 44 typically carry a 5% to 10% Vastu and morning-sunlight premium over comparable South- or West-facing interior plots in the same block.',
+      },
+      {
+        question:
+          'What documents are required to transfer a Sector 44 Noida Authority plot?',
+        answer:
+          'Key documents include the original Allotment Letter, registered Lease Deed, complete prior Transfer Deed chain, Noida Authority Completion Certificate (CC), one-time lease rent receipt, KYC/affidavits for Transfer Memorandum (TM) issuance, and a registered Transfer Deed at Sector 33 Sub-Registrar.',
+      },
+    ],
+    cta: {
+      heading:
+        'Request Verified 162 Sq.M East-Facing Resale Plots in Sector 44 Noida',
+      description:
+        'Receive current verified availability across Blocks A, B, C, D, and F in Sector 44 with Completion Certificate status, TM fee estimates, and recent closed transaction benchmarks.',
+      defaultSector: 'Sector 44 & Central Noida Plots',
+      defaultBudget: 'Above ₹4.5 Cr',
+      buttonLabel: 'Get Sector 44 Resale Sheet',
+    },
+  },
+  {
     slug: 'ground-floor-flat-with-private-lawn-in-sector-104-noida',
     primaryKeyword: 'Ground floor flat with private lawn in Sector 104 Noida',
     relatedKeywords: [
