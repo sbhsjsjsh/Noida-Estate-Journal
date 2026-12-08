@@ -8,7 +8,7 @@ import {
   getPostBySlug,
   getRelatedPosts,
 } from '@/lib/blog-posts';
-import { getCanonicalUrl, SITE_CONFIG } from '@/lib/site-config';
+import { buildBlogPostJsonLd, buildBlogPostMetadata } from '@/lib/seo';
 import EditorialImage from '@/components/EditorialImage';
 import BuyerEnquiryForm from '@/components/BuyerEnquiryForm';
 import ReadingProgressBar from '@/components/ReadingProgressBar';
@@ -31,45 +31,11 @@ export async function generateMetadata({
     return {
       title: 'Guide Not Found',
       description: 'The requested Noida real estate guide could not be found.',
+      robots: { index: false, follow: false },
     };
   }
 
-  const canonical = getCanonicalUrl(`/blog/${post.slug}`);
-
-  return {
-    title: {
-      absolute: post.metaTitle,
-    },
-    description: post.metaDescription,
-    keywords: [post.primaryKeyword, ...post.relatedKeywords],
-    alternates: {
-      canonical,
-    },
-    openGraph: {
-      type: 'article',
-      url: canonical,
-      siteName: SITE_CONFIG.name,
-      title: post.metaTitle,
-      description: post.metaDescription,
-      publishedTime: post.publishedAt,
-      modifiedTime: post.updatedAt,
-      authors: [post.author.name],
-      images: [
-        {
-          url: post.heroImage,
-          width: 1200,
-          height: 675,
-          alt: post.heroImageAlt,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: post.metaTitle,
-      description: post.metaDescription,
-      images: [post.heroImage],
-    },
-  };
+  return buildBlogPostMetadata(post);
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
@@ -81,70 +47,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   }
 
   const relatedPosts = getRelatedPosts(post.slug, 3);
-  const canonicalUrl = getCanonicalUrl(`/blog/${post.slug}`);
-
-  const articleJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: post.h1,
-    description: post.metaDescription,
-    keywords: [post.primaryKeyword, ...post.relatedKeywords].join(', '),
-    image: [`${SITE_CONFIG.url}${post.heroImage}`],
-    datePublished: post.publishedAt,
-    dateModified: post.updatedAt,
-    author: {
-      '@type': 'Person',
-      name: post.author.name,
-      jobTitle: post.author.role,
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: SITE_CONFIG.name,
-      url: SITE_CONFIG.url,
-    },
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': canonicalUrl,
-    },
-  };
-
-  const faqJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: post.faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer,
-      },
-    })),
-  };
-
-  const breadcrumbJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: SITE_CONFIG.url,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Guides',
-        item: getCanonicalUrl('/blog'),
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: post.h1,
-        item: canonicalUrl,
-      },
-    ],
-  };
+  const {
+    article: articleJsonLd,
+    faq: faqJsonLd,
+    breadcrumb: breadcrumbJsonLd,
+  } = buildBlogPostJsonLd(post);
 
   return (
     <>

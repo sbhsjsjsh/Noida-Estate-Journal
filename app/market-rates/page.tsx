@@ -1,25 +1,21 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { MARKET_RATE_ROWS } from '@/lib/noida-market-data';
-import { getCanonicalUrl } from '@/lib/site-config';
+import { buildPageMetadata } from '@/lib/seo';
 import MarketRatesClient from '@/components/MarketRatesClient';
 import BuyerEnquiryForm from '@/components/BuyerEnquiryForm';
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: 'Noida Property Rates 2026: Sector-Wise Price Matrix',
   description:
     'Check updated Q4 2026 Noida property rates per sq.ft and per sq.m across Noida Expressway, Greater Noida West, YEIDA plots, and Sector 62/142 offices.',
-  alternates: {
-    canonical: getCanonicalUrl('/market-rates'),
-  },
-  openGraph: {
-    title: 'Noida Property Rates 2026: Sector-Wise Price Matrix',
-    description:
-      'Compare Noida residential flat prices, YEIDA plot rates, commercial rental yields, and Noida Authority registry status.',
-    url: getCanonicalUrl('/market-rates'),
-    type: 'website',
-  },
-};
+  path: '/market-rates',
+  keywords: [
+    'Noida property rates 2026',
+    'Noida per sq ft price',
+    'Noida commercial rental yield',
+    'YEIDA plot rates 2026',
+  ],
+});
 
 export default function MarketRatesPage() {
   return (

@@ -1,24 +1,20 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
-import { getCanonicalUrl, SITE_CONFIG } from '@/lib/site-config';
+import { buildPageMetadata } from '@/lib/seo';
+import { SITE_CONFIG } from '@/lib/site-config';
 import { BLOG_POSTS } from '@/lib/blog-posts';
 import BuyerEnquiryForm from '@/components/BuyerEnquiryForm';
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: 'About Noida Estate Journal & Editorial Standards',
   description:
     'Learn how Noida Estate Journal verifies Noida property rates, UP RERA records, Noida Authority registry status, and publishes structured SEO buyer guides.',
-  alternates: {
-    canonical: getCanonicalUrl('/about'),
-  },
-  openGraph: {
-    title: 'About Noida Estate Journal & Editorial Standards',
-    description:
-      'Our independent research methodology for Noida, Greater Noida West, and Yamuna Expressway real estate coverage.',
-    url: getCanonicalUrl('/about'),
-    type: 'website',
-  },
-};
+  path: '/about',
+  keywords: [
+    'Noida Estate Journal',
+    'Noida real estate research',
+    'UP RERA due diligence',
+  ],
+});
 
 export default function AboutPage() {
   return (

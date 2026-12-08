@@ -1,24 +1,21 @@
-import type { Metadata } from 'next';
 import { BLOG_POSTS } from '@/lib/blog-posts';
-import { getCanonicalUrl } from '@/lib/site-config';
+import { buildPageMetadata } from '@/lib/seo';
 import BlogArchiveClient from '@/components/BlogArchiveClient';
 import BuyerEnquiryForm from '@/components/BuyerEnquiryForm';
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: 'Noida Real Estate Guides & Property Blog',
   description:
     'Browse verified Noida real estate SEO guides covering Sector 150 luxury flats, Greater Noida West 3 BHK resale, YEIDA plots near Jewar Airport, and UP RERA checks.',
-  alternates: {
-    canonical: getCanonicalUrl('/blog'),
-  },
-  openGraph: {
-    title: 'Noida Real Estate Guides & Property Blog | Noida Estate Journal',
-    description:
-      'Sector-by-sector Noida real estate research, RERA checklists, and verified buyer guides updated regularly.',
-    url: getCanonicalUrl('/blog'),
-    type: 'website',
-  },
-};
+  path: '/blog',
+  keywords: [
+    'Noida real estate blog',
+    'Noida property guides',
+    'Sector 150 Noida flats',
+    'Greater Noida West 3 BHK',
+    'YEIDA plots Jewar Airport',
+  ],
+});
 
 export default function BlogIndexPage() {
   return (

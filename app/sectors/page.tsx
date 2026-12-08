@@ -1,25 +1,21 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { NOIDA_SECTORS } from '@/lib/noida-market-data';
-import { getCanonicalUrl } from '@/lib/site-config';
+import { buildPageMetadata } from '@/lib/seo';
 import BuyerEnquiryForm from '@/components/BuyerEnquiryForm';
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: 'Noida Real Estate Sectors & Micro-Markets Guide',
   description:
     'Compare top Noida real estate sectors including Sector 150, Sector 128, Greater Noida West, YEIDA Sector 18 & 20, and Sector 62 with metro access and 2026 rates.',
-  alternates: {
-    canonical: getCanonicalUrl('/sectors'),
-  },
-  openGraph: {
-    title: 'Noida Real Estate Sectors & Micro-Markets Guide | Noida Estate Journal',
-    description:
-      'Side-by-side profiles of residential, plotted, and commercial micro-markets across Noida and Greater Noida.',
-    url: getCanonicalUrl('/sectors'),
-    type: 'website',
-  },
-};
+  path: '/sectors',
+  keywords: [
+    'best sectors in Noida to buy property',
+    'Sector 150 Noida',
+    'Greater Noida West sectors',
+    'YEIDA Sector 18 and 20',
+  ],
+});
 
 export default function SectorsPage() {
   return (

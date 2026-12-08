@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Fraunces, IBM_Plex_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
+import { DEFAULT_ROBOTS_DIRECTIVES } from '@/lib/seo';
 import { SITE_CONFIG } from '@/lib/site-config';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
     description: SITE_CONFIG.description,
     images: [
       {
-        url: '/images/hero_noida_skyline_1796716394999.jpg',
+        url: `${SITE_CONFIG.url}/images/hero_noida_skyline_1796716394999.jpg`,
         width: 1200,
         height: 675,
         alt: 'Noida-Greater Noida Expressway luxury residential skyline',
@@ -64,12 +65,9 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Noida Estate Journal – Noida Real Estate Guides & Rates',
     description: SITE_CONFIG.description,
-    images: ['/images/hero_noida_skyline_1796716394999.jpg'],
+    images: [`${SITE_CONFIG.url}/images/hero_noida_skyline_1796716394999.jpg`],
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: DEFAULT_ROBOTS_DIRECTIVES,
 };
 
 export default function RootLayout({
@@ -95,6 +93,19 @@ export default function RootLayout({
     },
   };
 
+  const websiteJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_CONFIG.name,
+    url: SITE_CONFIG.url,
+    description: SITE_CONFIG.description,
+    inLanguage: 'en-IN',
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_CONFIG.name,
+    },
+  };
+
   return (
     <html
       lang="en-IN"
@@ -108,6 +119,12 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(organizationJsonLd),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(websiteJsonLd),
           }}
         />
         <SiteHeader />

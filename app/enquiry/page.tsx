@@ -1,23 +1,19 @@
-import type { Metadata } from 'next';
 import { Mail, MapPin, Phone } from 'lucide-react';
-import { getCanonicalUrl, SITE_CONFIG } from '@/lib/site-config';
+import { buildPageMetadata } from '@/lib/seo';
+import { SITE_CONFIG } from '@/lib/site-config';
 import BuyerEnquiryForm from '@/components/BuyerEnquiryForm';
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: 'Noida Property Buyer Enquiry & RERA Verification Desk',
   description:
     'Submit a Noida property buyer enquiry for RERA-checked luxury flats, ready-to-move 3 BHK homes, YEIDA plots, or commercial offices with zero brokerage.',
-  alternates: {
-    canonical: getCanonicalUrl('/enquiry'),
-  },
-  openGraph: {
-    title: 'Noida Property Buyer Enquiry & RERA Verification Desk',
-    description:
-      'Connect with our Noida real estate advisory desk for verified floor plans, registry checks, and transparent cost sheets.',
-    url: getCanonicalUrl('/enquiry'),
-    type: 'website',
-  },
-};
+  path: '/enquiry',
+  keywords: [
+    'Noida property buyer enquiry',
+    'Noida real estate advisory',
+    'UP RERA verification Noida',
+  ],
+});
 
 export default function EnquiryPage() {
   return (

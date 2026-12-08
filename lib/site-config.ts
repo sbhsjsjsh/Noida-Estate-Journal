@@ -2,14 +2,13 @@ export const SITE_CONFIG = {
   name: 'Noida Estate Journal',
   tagline: 'Independent Property Research & Buyer Advisory for Noida NCR',
   /**
-   * Replace 'https://yourdomain.com' with your final custom domain once ready,
-   * or set NEXT_PUBLIC_SITE_URL in your deployment environment.
-   * /robots.txt, /sitemap.xml, canonical URLs, and JSON-LD update automatically.
+   * Production domain used automatically by /robots.txt, /sitemap.xml,
+   * canonical tags, OpenGraph URLs, and Schema.org JSON-LD.
    */
-  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://yourdomain.com').replace(
-    /\/+$/,
-    ''
-  ),
+  url: (
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    'https://noida-estate-journal.vercel.app'
+  ).replace(/\/+$/, ''),
   description:
     'In-depth Noida real estate guides, sector-wise property rates, UP RERA verification checklists, and direct buyer advisory across Noida Expressway, Greater Noida West, and Yamuna Expressway.',
   email: 'advisory@noidaestatejournal.com',
