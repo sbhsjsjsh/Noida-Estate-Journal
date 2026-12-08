@@ -67,6 +67,9 @@ export const metadata: Metadata = {
     description: SITE_CONFIG.description,
     images: [`${SITE_CONFIG.url}/images/hero_noida_skyline_1796716394999.jpg`],
   },
+  verification: {
+    google: 'ZS7Ji6uzAvCK4ZWV-kfNVwciVcpp0w9o9JPaGPKRc4Q',
+  },
   robots: DEFAULT_ROBOTS_DIRECTIVES,
 };
 
