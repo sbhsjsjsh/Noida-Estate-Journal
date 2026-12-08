@@ -1,0 +1,6 @@
+{
+  "name": "Noida Estate Journal",
+  "description": "Noida real estate SEO blog featuring sector-wise property guides, UP RERA checklists, live market rates, dynamic XML sitemap, and buyer enquiry advisory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
