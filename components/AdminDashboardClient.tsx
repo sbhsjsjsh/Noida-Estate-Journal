@@ -204,6 +204,7 @@ export default function AdminDashboardClient() {
       if (!q) return true;
       const haystack = [
         route.title,
+        route.metaDescription,
         route.slug,
         route.fullUrl,
         route.category,
@@ -582,17 +583,17 @@ export default function AdminDashboardClient() {
           </button>
         </div>
       ) : viewMode === 'table' ? (
-        /* TABLE FORMAT */
+        /* TABLE FORMAT — Full Meta Title, Full Meta Description & Slug */
         <div className="mt-6 overflow-x-auto rounded-lg border border-[#E5E5E2] bg-white">
-          <table className="w-full min-w-[860px] text-left border-collapse">
+          <table className="w-full min-w-[1060px] text-left border-collapse">
             <thead>
               <tr className="border-b border-[#E5E5E2] bg-[#F7F7F5] text-xs font-semibold text-[#373D45]">
                 <th className="py-3 px-4 w-12">#</th>
-                <th className="py-3 px-4">Title &amp; Primary Keyword</th>
-                <th className="py-3 px-4">Slug / Route</th>
-                <th className="py-3 px-4">Type</th>
-                <th className="py-3 px-4">Status</th>
-                <th className="py-3 px-4 text-right">Live Links</th>
+                <th className="py-3 px-4 w-[22%]">Slug &amp; Live URL</th>
+                <th className="py-3 px-4 w-[24%]">Meta Title (Full Text)</th>
+                <th className="py-3 px-4 w-[32%]">Meta Description (Full Text)</th>
+                <th className="py-3 px-4 w-[10%]">Type &amp; Status</th>
+                <th className="py-3 px-4 text-right w-[12%]">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#ECECE8] text-sm">
@@ -601,40 +602,49 @@ export default function AdminDashboardClient() {
                   key={route.id}
                   className="hover:bg-[#FAFAF8] transition-colors align-top"
                 >
-                  <td className="py-3.5 px-4 font-mono tabular-nums text-xs text-[#646B73]">
+                  <td className="py-4 px-4 font-mono tabular-nums text-xs text-[#646B73]">
                     {String(idx + 1).padStart(2, '0')}
                   </td>
-                  <td className="py-3.5 px-4 max-w-xs">
-                    <p className="font-medium text-[#111315] leading-snug">
-                      {route.title}
-                    </p>
-                    {route.primaryKeyword && (
-                      <p className="mt-1 text-xs text-[#646B73]">
-                        Keyword: {route.primaryKeyword}
-                      </p>
-                    )}
-                  </td>
-                  <td className="py-3.5 px-4">
+                  <td className="py-4 px-4">
                     <Link
                       href={isSafeHref(route.slug) ? route.slug : '/'}
-                      className="font-mono text-xs text-[#14532D] hover:underline break-all"
+                      className="font-mono text-xs font-medium text-[#14532D] hover:underline break-all"
                     >
                       {route.slug}
                     </Link>
-                    <p className="mt-1 font-mono text-[11px] text-[#646B73] break-all">
+                    <p className="mt-1.5 font-mono text-[11px] text-[#646B73] break-all leading-relaxed">
                       {route.fullUrl}
                     </p>
                   </td>
-                  <td className="py-3.5 px-4 text-xs text-[#4B525A] whitespace-nowrap">
-                    {route.category}
+                  <td className="py-4 px-4">
+                    <p className="text-sm font-medium text-[#111315] leading-snug whitespace-normal break-words">
+                      {route.title}
+                    </p>
+                    <p className="mt-1.5 font-mono tabular-nums text-[11px] text-[#646B73]">
+                      {route.title.length} chars
+                    </p>
+                    {route.primaryKeyword && (
+                      <p className="mt-1 text-xs text-[#525860] leading-snug">
+                        Primary Keyword: {route.primaryKeyword}
+                      </p>
+                    )}
                   </td>
-                  <td className="py-3.5 px-4 whitespace-nowrap">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#14532D]">
+                  <td className="py-4 px-4">
+                    <p className="text-xs leading-relaxed text-[#2B3036] whitespace-normal break-words">
+                      {route.metaDescription}
+                    </p>
+                    <p className="mt-1.5 font-mono tabular-nums text-[11px] text-[#646B73]">
+                      {route.metaDescription.length} chars
+                    </p>
+                  </td>
+                  <td className="py-4 px-4 whitespace-nowrap">
+                    <p className="text-xs text-[#4B525A]">{route.category}</p>
+                    <span className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-medium text-[#14532D]">
                       <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>{route.status}</span>
                     </span>
                   </td>
-                  <td className="py-3.5 px-4 text-right whitespace-nowrap">
+                  <td className="py-4 px-4 text-right whitespace-nowrap">
                     <div className="inline-flex items-center gap-2">
                       <button
                         type="button"
@@ -673,51 +683,43 @@ export default function AdminDashboardClient() {
           </table>
         </div>
       ) : (
-        /* LIST FORMAT */
+        /* LIST FORMAT — Full-Text SEO Breakdown for Every Slug */
         <ol className="mt-6 divide-y divide-[#E5E5E2] rounded-lg border border-[#E5E5E2] bg-white">
           {filteredRoutes.map((route, idx) => (
             <li
               key={route.id}
-              className="p-5 sm:p-6 flex flex-col lg:flex-row lg:items-start justify-between gap-4 hover:bg-[#FAFAF8] transition-colors"
+              className="p-5 sm:p-6 space-y-4 hover:bg-[#FAFAF8] transition-colors"
             >
-              <div className="min-w-0 space-y-2">
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#646B73]">
-                  <span className="font-mono tabular-nums text-[#111315] font-medium">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span className="font-medium text-[#14532D]">
-                    {route.category}
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span className="inline-flex items-center gap-1 text-[#14532D] font-medium">
-                    <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>{route.status}</span>
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span>Updated {route.updatedAt}</span>
-                </div>
+              <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+                <div className="min-w-0 space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#646B73]">
+                    <span className="font-mono tabular-nums text-[#111315] font-medium">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span className="font-medium text-[#14532D]">
+                      {route.category}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span className="inline-flex items-center gap-1 text-[#14532D] font-medium">
+                      <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>{route.status}</span>
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span>Updated {route.updatedAt}</span>
+                  </div>
 
-                <h2 className="font-serif text-lg sm:text-xl font-medium text-[#111315]">
-                  <Link
-                    href={isSafeHref(route.slug) ? route.slug : '/'}
-                    className="hover:text-[#14532D] transition-colors"
-                  >
-                    {route.title}
-                  </Link>
-                </h2>
-
-                <div className="space-y-1 text-xs">
-                  <p className="text-[#4B525A]">
+                  <p className="text-xs text-[#4B525A]">
                     Slug:{' '}
                     <Link
                       href={isSafeHref(route.slug) ? route.slug : '/'}
-                      className="font-mono text-[#14532D] hover:underline break-all"
+                      className="font-mono font-medium text-[#14532D] hover:underline break-all"
                     >
                       {route.slug}
                     </Link>
                   </p>
-                  <p className="text-[#4B525A]">
+
+                  <p className="text-xs text-[#4B525A]">
                     Live URL:{' '}
                     {isSafeHref(route.fullUrl) ? (
                       <a
@@ -734,54 +736,103 @@ export default function AdminDashboardClient() {
                   </p>
                 </div>
 
-                {route.primaryKeyword && (
-                  <p className="text-xs text-[#646B73]">
-                    Primary Keyword:{' '}
-                    <span className="text-[#2B3036] font-medium">
-                      {route.primaryKeyword}
-                    </span>
-                    {route.relatedKeywords &&
-                      route.relatedKeywords.length > 0 && (
-                        <>
-                          {' '}
-                          · Related: {route.relatedKeywords.join(', ')}
-                        </>
-                      )}
-                  </p>
-                )}
+                <div className="flex items-center gap-2.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(route.fullUrl, route.id)}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-md border border-[#D4D6D9] bg-white hover:bg-[#F7F7F5] text-xs font-medium text-[#111315] whitespace-nowrap"
+                  >
+                    {copiedId === route.id ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-[#14532D]" aria-hidden="true" />
+                        <span>Copied URL</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Copy URL</span>
+                      </>
+                    )}
+                  </button>
 
-                <p className="text-xs leading-relaxed text-[#525860] max-w-3xl">
-                  {route.metaDescription}
+                  <Link
+                    href={isSafeHref(route.slug) ? route.slug : '/'}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-md bg-[#14532D] hover:bg-[#0F3F22] text-xs font-medium text-white whitespace-nowrap"
+                  >
+                    <span>Visit Page</span>
+                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+
+              {/* Full-Text Meta Title & Meta Description Block */}
+              <dl className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-3 border-t border-[#ECECE8] text-sm">
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <dt className="text-xs font-semibold text-[#373D45]">
+                      Meta Title{' '}
+                      <span className="font-mono tabular-nums font-normal text-[#646B73]">
+                        ({route.title.length} chars)
+                      </span>
+                    </dt>
+                    <button
+                      type="button"
+                      onClick={() => handleCopy(route.title, `${route.id}-title`)}
+                      className="text-xs text-[#14532D] hover:underline whitespace-nowrap"
+                    >
+                      {copiedId === `${route.id}-title` ? 'Copied' : 'Copy Title'}
+                    </button>
+                  </div>
+                  <dd className="text-sm font-medium text-[#111315] leading-relaxed whitespace-normal break-words">
+                    {route.title}
+                  </dd>
+                </div>
+
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <dt className="text-xs font-semibold text-[#373D45]">
+                      Meta Description{' '}
+                      <span className="font-mono tabular-nums font-normal text-[#646B73]">
+                        ({route.metaDescription.length} chars)
+                      </span>
+                    </dt>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleCopy(route.metaDescription, `${route.id}-desc`)
+                      }
+                      className="text-xs text-[#14532D] hover:underline whitespace-nowrap"
+                    >
+                      {copiedId === `${route.id}-desc`
+                        ? 'Copied'
+                        : 'Copy Description'}
+                    </button>
+                  </div>
+                  <dd className="text-sm text-[#2B3036] leading-relaxed whitespace-normal break-words">
+                    {route.metaDescription}
+                  </dd>
+                </div>
+              </dl>
+
+              {route.primaryKeyword && (
+                <p className="text-xs text-[#525860] leading-relaxed">
+                  <span className="font-semibold text-[#373D45]">
+                    Primary Keyword:
+                  </span>{' '}
+                  {route.primaryKeyword}
+                  {route.relatedKeywords &&
+                    route.relatedKeywords.length > 0 && (
+                      <>
+                        {' '}
+                        ·{' '}
+                        <span className="font-semibold text-[#373D45]">
+                          Related Keywords:
+                        </span>{' '}
+                        {route.relatedKeywords.join(', ')}
+                      </>
+                    )}
                 </p>
-              </div>
-
-              <div className="flex items-center gap-2.5 shrink-0 pt-1">
-                <button
-                  type="button"
-                  onClick={() => handleCopy(route.fullUrl, route.id)}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-md border border-[#D4D6D9] bg-white hover:bg-[#F7F7F5] text-xs font-medium text-[#111315] whitespace-nowrap"
-                >
-                  {copiedId === route.id ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-[#14532D]" aria-hidden="true" />
-                      <span>Copied URL</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Copy URL</span>
-                    </>
-                  )}
-                </button>
-
-                <Link
-                  href={isSafeHref(route.slug) ? route.slug : '/'}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-md bg-[#14532D] hover:bg-[#0F3F22] text-xs font-medium text-white whitespace-nowrap"
-                >
-                  <span>Visit Page</span>
-                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                </Link>
-              </div>
+              )}
             </li>
           ))}
         </ol>
