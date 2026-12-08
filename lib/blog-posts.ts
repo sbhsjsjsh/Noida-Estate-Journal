@@ -65,6 +65,171 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: 'corner-residential-plot-in-sector-105-noida-price',
+    primaryKeyword: 'Corner residential plot in Sector 105 Noida price',
+    relatedKeywords: [
+      'Sector 105 Noida kothi plot rates 2026',
+      'Noida Authority residential plots Block A B C D Sector 105',
+      'corner plot PLC premium Noida Authority',
+      '300 sq m and 450 sq m plot Sector 105 Noida',
+    ],
+    metaTitle: 'Corner Residential Plot in Sector 105 Noida Price 2026',
+    metaDescription:
+      'Check corner residential plot in Sector 105 Noida price for 2026. Compare Block A to D per sq.m rates, 10%–15% corner premium, FAR rules, and TM checklist.',
+    h1: 'Corner Residential Plot in Sector 105 Noida Price (2026): Block-Wise Rates, Corner Premium & Buyer Guide',
+    excerpt:
+      'A ground-level pricing guide to two-side-open Noida Authority residential plots in Sector 105—covering Block A through D rate bands, corner-location premiums, building bylaws, and Transfer Memorandum closing costs.',
+    category: 'Plots & Land',
+    microMarket: 'Sector 105, Noida Expressway',
+    publishedAt: '2026-12-08',
+    updatedAt: '2026-12-08',
+    readTime: '8 min read',
+    featured: true,
+    author: {
+      name: 'Siddharth Chauhan',
+      role: 'Land & Infrastructure Researcher',
+    },
+    heroImage: '/images/sector_105_corner_plot_1796740837013.jpg',
+    heroImageAlt:
+      'Upscale tree-lined corner residential plot intersection surrounded by modern independent kothi villas in Sector 105 Noida',
+    heroImageCaption:
+      'Fig. 1 - Low-density corner kothi avenues and wide paved sector roads in Noida’s premier Expressway plotted belt.',
+    priceSnapshot: [
+      { label: 'Corner Plot Rate (2026)', value: '₹3.10L – ₹3.95L / sq.m' },
+      { label: 'Corner PLC Premium', value: '+10% to +18% vs Regular' },
+      { label: 'Standard Plot Sizes', value: '162, 200, 250, 300 & 450 sq.m' },
+      { label: 'Title Structure', value: '90-Yr Noida Authority Lease' },
+    ],
+    sections: [
+      {
+        id: 'sector-105-overview',
+        heading:
+          'What Drives the Corner Residential Plot in Sector 105 Noida Price?',
+        paragraphs: [
+          'Sector 105 is widely ranked among Noida’s top three independent residential kothi sectors alongside Sector 44 and Sector 47. Positioned directly along the Noida-Greater Noida Expressway belt—bordering Sector 104’s dining and retail high street, Sector 108, and Sector 107—Sector 105 combines quiet, gated block layouts with a 15-minute drive to the DND Flyway and South Delhi.',
+          'Because Noida Authority plotted land supply along the Expressway is permanently finite, evaluating the corner residential plot in Sector 105 Noida price requires separating regular internal-lane plots from two-side-open corner plots. Corner plots command scarce architectural flexibility: dual road frontage (often 12m × 12m, 18m × 12m, or 24m × 12m), superior natural daylight across all floors, easier stilt parking entry/exit, and stronger long-term capital preservation.',
+        ],
+      },
+      {
+        id: 'block-and-size-price-matrix',
+        heading:
+          'Sector 105 Noida Kothi Plot Rates 2026: Regular vs. Corner Pricing',
+        paragraphs: [
+          'Sector 105 is organized primarily across Blocks A, B, C, and D, with plot dimensions ranging from 162 sq.m up to 450 sq.m (and select larger corner parcels). In Q4 2026, regular residential plots trade between ₹2.75 lakh and ₹3.40 lakh per sq.m depending on block proximity to internal parks and road width, while corner residential plots typically transact at a 10% to 18% market premium—especially for North-East facing or park-facing corner intersections.',
+        ],
+        table: {
+          headers: [
+            'Plot Size (Sector 105)',
+            'Regular Plot Rate (₹/sq.m)',
+            'Corner Plot Rate (₹/sq.m)',
+            'Approx. Corner Ticket Size',
+          ],
+          rows: [
+            [
+              '162 sq.m (~194 sq.yd)',
+              '₹2.85L – ₹3.25L',
+              '₹3.15L – ₹3.65L',
+              '₹5.10 Cr – ₹5.90 Cr',
+            ],
+            [
+              '200 sq.m (~239 sq.yd)',
+              '₹2.80L – ₹3.25L',
+              '₹3.10L – ₹3.70L',
+              '₹6.20 Cr – ₹7.40 Cr',
+            ],
+            [
+              '250 sq.m (~299 sq.yd)',
+              '₹2.85L – ₹3.35L',
+              '₹3.20L – ₹3.80L',
+              '₹8.00 Cr – ₹9.50 Cr',
+            ],
+            [
+              '300 sq.m (~359 sq.yd)',
+              '₹2.90L – ₹3.40L',
+              '₹3.25L – ₹3.90L',
+              '₹9.75 Cr – ₹11.70 Cr',
+            ],
+            [
+              '450 sq.m (~538 sq.yd)',
+              '₹2.95L – ₹3.45L',
+              '₹3.35L – ₹3.95L',
+              '₹15.05 Cr – ₹17.75 Cr',
+            ],
+          ],
+        },
+      },
+      {
+        id: 'block-comparison-and-plc',
+        heading:
+          'Block A, B, C & D Micro-Location Differences & Corner Plot PLC',
+        paragraphs: [
+          'Not every corner plot inside Sector 105 commands the same per-square-metre rate. Buyers comparing Noida Authority residential plots Block A B C D Sector 105 pay close attention to three physical factors: T-point vs. true L-junction corner geometry, green-belt or central-park adjacency, and distance from high-traffic perimeter roads.',
+          'Blocks A and D enjoy swift exit toward the Expressway service road and Sector 104 market, whereas interior pockets of Blocks B and C appeal to families prioritizing ultra-quiet cul-de-sac streets and mature neighborhood parks. When a corner plot also faces a sector park and sits on an 18-metre or 24-metre road, total location premium can reach 15%–18% over an interior regular plot.',
+        ],
+        bullets: [
+          'Orientation premium: North-East and East-facing corner plots typically close 4%–6% higher than South-West corners in Sector 105.',
+          'Road-width advantage: A corner bounded by an 18m main sector road and 12m internal lane offers generous guest parking without congestion.',
+          'Avoid direct T-point headlights: True two-road L-corners command better resale demand than plots directly facing an oncoming T-junction.',
+          'Check built-up status: Plots with an existing Noida Authority Completion Certificate (CC) save substantial time-extension charges during transfer.',
+        ],
+      },
+      {
+        id: 'bylaws-and-tm-checklist',
+        heading:
+          'Noida Authority Building Norms & Resale Transfer Checklist (2026)',
+        paragraphs: [
+          'Every residential plot in Sector 105 is governed by Noida Authority’s 90-year leasehold framework and Residential Building Regulations. Standard permissible FAR for 300 sq.m and 450 sq.m plots allows spacious stilt + 3 or 4-level independent homes (subject to sanctioned height and setback norms), with mandatory front, rear, and side-corner setbacks calibrated to plot size.',
+          'Before executing an Agreement to Sell on a Sector 105 corner plot, verify the complete Authority documentation chain and factor statutory transfer outlays into your acquisition budget:',
+        ],
+        bullets: [
+          'Verify Original Allotment Letter, Executed Lease Deed, and complete chain of prior Transfer Deeds without missing links.',
+          'Confirm Functional / Completion Certificate (CC): Vacant plots without completion beyond the stipulated window attract annual Noida Authority time-extension charges—clarify who bears them before signing.',
+          'Obtain Noida Authority Transfer Memorandum (TM): Transfer charges are calculated per sq.m against the prevailing Authority allotment rate, plus 100% clearance of one-time or annual lease rent.',
+          'Budget 8% statutory registry outlay (7% stamp duty + 1% registration in Gautam Buddh Nagar) on the higher of circle rate or transaction value, with a ₹10,000 female buyer rebate.',
+        ],
+        callout: {
+          title: 'Pre-Offer Inspection Note for Corner Plots',
+          body: 'Measure physical plot boundaries on site against the Noida Authority possession plan to verify that corner chamfering (splay) and underground utility boxes or electrical transformers do not obstruct your intended driveway gates.',
+        },
+      },
+    ],
+    faqs: [
+      {
+        question:
+          'What is the price of a corner residential plot in Sector 105 Noida in 2026?',
+        answer:
+          'In 2026, a corner residential plot in Sector 105 Noida trades between ₹3.10 lakh and ₹3.95 lakh per sq.m depending on block, road width, and park facing. A 200 sq.m corner plot typically costs ₹6.20 Cr to ₹7.40 Cr, while a 300 sq.m corner plot ranges from ₹9.75 Cr to ₹11.70 Cr.',
+      },
+      {
+        question:
+          'How much extra premium do corner plots command in Sector 105 Noida?',
+        answer:
+          'Corner residential plots in Sector 105 generally command a 10% to 15% market premium over comparable regular internal plots, rising up to 18% when combined with park-facing orientation, North-East alignment, and 18m/24m wide road access.',
+      },
+      {
+        question:
+          'Are Sector 105 Noida residential plots freehold or leasehold?',
+        answer:
+          'Residential plots in Sector 105 are 90-year Noida Authority leasehold plots. Ownership transfers cleanly in the resale market via a Noida Authority Transfer Memorandum (TM) followed by a registered Transfer Deed at the Sector 33 Sub-Registrar office, and all major banks offer plot + construction loans.',
+      },
+      {
+        question:
+          'Which plot sizes are most common in Sector 105 Noida?',
+        answer:
+          'Sector 105 features planned Noida Authority residential plots primarily in 162 sq.m, 200 sq.m, 250 sq.m, 300 sq.m, and 450 sq.m sizes across Blocks A, B, C, and D.',
+      },
+    ],
+    cta: {
+      heading:
+        'Get Verified Corner Plot Availability & Block-Wise Rates in Sector 105',
+      description:
+        'Request current resale inventory of verified corner and park-facing Noida Authority plots in Sector 105 (Blocks A–D) along with Completion Certificate and Transfer Memorandum cost estimates.',
+      defaultSector: 'Sector 105 & Expressway Plotted Sectors',
+      defaultBudget: 'Above ₹4.5 Cr',
+      buttonLabel: 'Request Sector 105 Plot Sheet',
+    },
+  },
+  {
     slug: 'noida-authority-registry-status-in-sector-150',
     primaryKeyword: 'Noida Authority registry status in Sector 150',
     relatedKeywords: [
