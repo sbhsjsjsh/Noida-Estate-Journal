@@ -59,6 +59,7 @@ export default function HomePage() {
               <h2 className="mt-1.5 font-serif text-xl font-medium leading-snug text-[#111315]">
                 <Link
                   href={`/blog/${leadPost.slug}`}
+                  prefetch={false}
                   className="hover:text-[#14532D] transition-colors"
                 >
                   {leadPost.h1}
@@ -67,6 +68,7 @@ export default function HomePage() {
               <div className="mt-5 flex flex-wrap items-center gap-4">
                 <Link
                   href={`/blog/${leadPost.slug}`}
+                  prefetch={false}
                   className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-md bg-[#14532D] hover:bg-[#0F3F22] text-sm font-medium text-white transition-colors duration-150 whitespace-nowrap"
                 >
                   <span>Read Featured Guide</span>
@@ -74,6 +76,7 @@ export default function HomePage() {
                 </Link>
                 <Link
                   href="/blog"
+                  prefetch={false}
                   className="inline-flex items-center justify-center px-4 py-2.5 min-h-[44px] text-sm font-medium text-[#111315] hover:text-[#14532D] underline underline-offset-4 decoration-[#D4D6D9] hover:decoration-[#14532D] transition-colors whitespace-nowrap"
                 >
                   Browse All Guides
@@ -85,6 +88,7 @@ export default function HomePage() {
           <div className="lg:col-span-7 flex flex-col">
             <Link
               href={`/blog/${leadPost.slug}`}
+              prefetch={false}
               className="block flex-1 relative min-h-[260px] sm:min-h-[360px] lg:min-h-full rounded-lg overflow-hidden"
             >
               <EditorialImage
@@ -141,6 +145,7 @@ export default function HomePage() {
               <article key={post.slug} className="group flex flex-col">
                 <Link
                   href={`/blog/${post.slug}`}
+                  prefetch={false}
                   className="block rounded-lg overflow-hidden"
                 >
                   <EditorialImage
@@ -164,7 +169,9 @@ export default function HomePage() {
                 </div>
 
                 <h3 className="mt-2 font-serif text-xl font-medium leading-snug text-[#111315] group-hover:text-[#14532D] transition-colors">
-                  <Link href={`/blog/${post.slug}`}>{post.h1}</Link>
+                  <Link href={`/blog/${post.slug}`} prefetch={false}>
+                    {post.h1}
+                  </Link>
                 </h3>
 
                 <p className="mt-2.5 text-sm leading-relaxed text-[#525860] flex-1">
@@ -177,6 +184,7 @@ export default function HomePage() {
                   </span>
                   <Link
                     href={`/blog/${post.slug}`}
+                    prefetch={false}
                     className="inline-flex items-center gap-1 text-xs font-semibold text-[#111315] hover:text-[#14532D] whitespace-nowrap shrink-0"
                   >
                     <span>Read</span>
@@ -202,6 +210,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/market-rates"
+            prefetch={false}
             className="inline-flex items-center gap-1.5 text-sm font-medium text-[#111315] hover:text-[#14532D] whitespace-nowrap"
           >
             <span>Compare 2026 Sector Rates</span>
@@ -234,6 +243,7 @@ export default function HomePage() {
                   <h3 className="mt-1 font-serif text-lg sm:text-xl font-medium text-[#111315]">
                     <Link
                       href={`/blog/${post.slug}`}
+                      prefetch={false}
                       className="hover:text-[#14532D] transition-colors"
                     >
                       {post.h1}
@@ -248,6 +258,7 @@ export default function HomePage() {
               <div className="pl-8 md:pl-0 shrink-0">
                 <Link
                   href={`/blog/${post.slug}`}
+                  prefetch={false}
                   className="inline-flex items-center gap-1.5 text-sm font-medium text-[#111315] hover:text-[#14532D] whitespace-nowrap min-h-[40px]"
                 >
                   <span>Open Guide</span>

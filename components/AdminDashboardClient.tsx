@@ -606,12 +606,24 @@ export default function AdminDashboardClient() {
                     {String(idx + 1).padStart(2, '0')}
                   </td>
                   <td className="py-4 px-4">
-                    <Link
-                      href={isSafeHref(route.slug) ? route.slug : '/'}
-                      className="font-mono text-xs font-medium text-[#14532D] hover:underline break-all"
-                    >
-                      {route.slug}
-                    </Link>
+                    {route.category === 'SEO Feed' ? (
+                      <a
+                        href={isSafeHref(route.slug) ? route.slug : '/'}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-mono text-xs font-medium text-[#14532D] hover:underline break-all"
+                      >
+                        {route.slug}
+                      </a>
+                    ) : (
+                      <Link
+                        href={isSafeHref(route.slug) ? route.slug : '/'}
+                        prefetch={false}
+                        className="font-mono text-xs font-medium text-[#14532D] hover:underline break-all"
+                      >
+                        {route.slug}
+                      </Link>
+                    )}
                     <p className="mt-1.5 font-mono text-[11px] text-[#646B73] break-all leading-relaxed">
                       {route.fullUrl}
                     </p>
@@ -711,12 +723,24 @@ export default function AdminDashboardClient() {
 
                   <p className="text-xs text-[#4B525A]">
                     Slug:{' '}
-                    <Link
-                      href={isSafeHref(route.slug) ? route.slug : '/'}
-                      className="font-mono font-medium text-[#14532D] hover:underline break-all"
-                    >
-                      {route.slug}
-                    </Link>
+                    {route.category === 'SEO Feed' ? (
+                      <a
+                        href={isSafeHref(route.slug) ? route.slug : '/'}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-mono font-medium text-[#14532D] hover:underline break-all"
+                      >
+                        {route.slug}
+                      </a>
+                    ) : (
+                      <Link
+                        href={isSafeHref(route.slug) ? route.slug : '/'}
+                        prefetch={false}
+                        className="font-mono font-medium text-[#14532D] hover:underline break-all"
+                      >
+                        {route.slug}
+                      </Link>
+                    )}
                   </p>
 
                   <p className="text-xs text-[#4B525A]">
@@ -755,13 +779,26 @@ export default function AdminDashboardClient() {
                     )}
                   </button>
 
-                  <Link
-                    href={isSafeHref(route.slug) ? route.slug : '/'}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-md bg-[#14532D] hover:bg-[#0F3F22] text-xs font-medium text-white whitespace-nowrap"
-                  >
-                    <span>Visit Page</span>
-                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                  </Link>
+                  {route.category === 'SEO Feed' ? (
+                    <a
+                      href={isSafeHref(route.slug) ? route.slug : '/'}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-md bg-[#14532D] hover:bg-[#0F3F22] text-xs font-medium text-white whitespace-nowrap"
+                    >
+                      <span>Open Feed</span>
+                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <Link
+                      href={isSafeHref(route.slug) ? route.slug : '/'}
+                      prefetch={false}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-md bg-[#14532D] hover:bg-[#0F3F22] text-xs font-medium text-white whitespace-nowrap"
+                    >
+                      <span>Visit Page</span>
+                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    </Link>
+                  )}
                 </div>
               </div>
 

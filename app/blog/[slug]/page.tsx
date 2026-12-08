@@ -379,6 +379,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <article key={rel.slug} className="group flex flex-col">
                 <Link
                   href={`/blog/${rel.slug}`}
+                  prefetch={false}
                   className="block rounded-lg overflow-hidden"
                 >
                   <EditorialImage
@@ -396,7 +397,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   <span>{rel.readTime}</span>
                 </div>
                 <h3 className="mt-1.5 font-serif text-lg font-medium leading-snug text-[#111315] group-hover:text-[#14532D] transition-colors">
-                  <Link href={`/blog/${rel.slug}`}>{rel.h1}</Link>
+                  <Link href={`/blog/${rel.slug}`} prefetch={false}>
+                    {rel.h1}
+                  </Link>
                 </h3>
               </article>
             ))}

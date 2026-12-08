@@ -123,6 +123,7 @@ export default function BlogArchiveClient({ posts }: BlogArchiveClientProps) {
             <article key={post.slug} className="group flex flex-col">
               <Link
                 href={`/blog/${post.slug}`}
+                prefetch={false}
                 className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14532D] rounded-lg"
               >
                 <div className="transition-transform duration-200 group-hover:-translate-y-0.5">
@@ -148,7 +149,9 @@ export default function BlogArchiveClient({ posts }: BlogArchiveClientProps) {
               </div>
 
               <h2 className="mt-2 font-serif text-xl font-medium leading-snug text-[#111315] group-hover:text-[#14532D] transition-colors">
-                <Link href={`/blog/${post.slug}`}>{post.h1}</Link>
+                <Link href={`/blog/${post.slug}`} prefetch={false}>
+                  {post.h1}
+                </Link>
               </h2>
 
               <p className="mt-2.5 text-sm leading-relaxed text-[#525860] line-clamp-3 flex-1">
@@ -161,6 +164,7 @@ export default function BlogArchiveClient({ posts }: BlogArchiveClientProps) {
                 </span>
                 <Link
                   href={`/blog/${post.slug}`}
+                  prefetch={false}
                   className="inline-flex items-center gap-1 text-xs font-semibold text-[#111315] hover:text-[#14532D] whitespace-nowrap shrink-0"
                 >
                   <span>Read Guide</span>

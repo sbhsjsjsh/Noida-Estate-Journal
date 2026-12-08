@@ -66,6 +66,7 @@ export default function SiteFooter() {
                 <li key={post.slug}>
                   <Link
                     href={`/blog/${post.slug}`}
+                    prefetch={false}
                     className="hover:text-[#14532D] transition-colors line-clamp-1"
                   >
                     {post.metaTitle}
@@ -81,19 +82,23 @@ export default function SiteFooter() {
             © {new Date().getFullYear()} {SITE_CONFIG.name}. {SITE_CONFIG.reraNotice}
           </p>
           <div className="flex items-center gap-3 shrink-0">
-            <Link
+            <a
               href="/sitemap.xml"
+              target="_blank"
+              rel="noopener noreferrer"
               className="hover:text-[#111315] transition-colors whitespace-nowrap"
             >
               XML Sitemap
-            </Link>
+            </a>
             <span aria-hidden="true">·</span>
-            <Link
+            <a
               href="/robots.txt"
+              target="_blank"
+              rel="noopener noreferrer"
               className="hover:text-[#111315] transition-colors whitespace-nowrap"
             >
               robots.txt
-            </Link>
+            </a>
           </div>
         </div>
       </div>

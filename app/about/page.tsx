@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { buildPageMetadata } from '@/lib/seo';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { BLOG_POSTS } from '@/lib/blog-posts';
@@ -67,13 +66,23 @@ export default function AboutPage() {
             Every published guide ships with a unique Meta Title, Meta
             Description, H1, structured Article and FAQ JSON-LD, and registers
             automatically in our dynamic{' '}
-            <Link href="/sitemap.xml" className="text-[#14532D] underline">
+            <a
+              href="/sitemap.xml"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#14532D] underline"
+            >
               XML Sitemap
-            </Link>{' '}
+            </a>{' '}
             and{' '}
-            <Link href="/robots.txt" className="text-[#14532D] underline">
+            <a
+              href="/robots.txt"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#14532D] underline"
+            >
               robots.txt
-            </Link>
+            </a>
             .
           </p>
         </div>
