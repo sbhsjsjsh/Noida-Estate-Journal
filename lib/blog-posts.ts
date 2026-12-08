@@ -65,6 +65,160 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: 'noida-authority-registry-status-in-sector-150',
+    primaryKeyword: 'Noida Authority registry status in Sector 150',
+    relatedKeywords: [
+      'Sector 150 Noida flat registry update 2026',
+      'Sports City Sector 150 Noida Authority dues',
+      'Amitabh Kant Committee zero period Sector 150',
+      'Sector 150 Noida tripartite sub-lease deed',
+    ],
+    metaTitle: 'Noida Authority Registry Status in Sector 150 (2026)',
+    metaDescription:
+      'Check Noida Authority registry status in Sector 150 for 2026. Review Sports City land dues, Amitabh Kant policy progress, OC towers, and buyer checklist.',
+    h1: 'Noida Authority Registry Status in Sector 150: 2026 Sports City, Zero-Period & Buyer Guide',
+    excerpt:
+      'A factual, project-category breakdown of where flat registries stand in Sector 150 Noida today—covering Sports City land-dues settlements, tower-wise Occupancy Certificates, and what homebuyers must verify before paying a token.',
+    category: 'Legal & RERA',
+    microMarket: 'Sector 150, Noida Expressway',
+    publishedAt: '2026-12-08',
+    updatedAt: '2026-12-08',
+    readTime: '8 min read',
+    featured: true,
+    author: {
+      name: 'Adv. Priya Kulkarni',
+      role: 'Real Estate Compliance Contributor',
+    },
+    heroImage: '/images/sector_150_noida_registry_1796733983453.jpg',
+    heroImageAlt:
+      'Low-density luxury residential apartment towers overlooking green sports parks and tree-lined avenues in Sector 150 Noida',
+    heroImageCaption:
+      'Fig. 1 - Completed residential towers overlooking Sector 150’s green sports-city corridor along the Noida Expressway.',
+    priceSnapshot: [
+      { label: 'Registry Structure', value: 'Tripartite Sub-Lease Deed' },
+      { label: 'Stamp Duty + Reg.', value: '7% + 1% (8% Total)' },
+      { label: 'Registered Resale Edge', value: '+8% to +12% Liquidity' },
+      { label: 'Verification Desk', value: 'Noida Sec 33 Sub-Registrar' },
+    ],
+    sections: [
+      {
+        id: 'why-sector-150-registry-matters',
+        heading:
+          'Understanding the Noida Authority Registry Status in Sector 150',
+        paragraphs: [
+          'For homebuyers and investors evaluating Sector 150—Noida’s greenest low-density residential micro-market—nothing impacts legal title security and resale valuation more than the current Noida Authority registry status in Sector 150. Even though thousands of families already reside in completed towers across the sector, execution of formal tripartite sub-lease deeds (flat registries) has historically been uneven across projects.',
+          'The root cause lies in how land in Sector 150 was originally allotted under Noida’s Sports City scheme. Large master plots were leased to consortium lead developers who subsequently sub-leased smaller group-housing parcels to individual builders. When certain lead consortium members defaulted on Noida Authority land premium installments or delayed mandatory sports infrastructure milestones, the Authority placed administrative holds on Occupancy Certificates (OC) and financial No-Dues Certificates (NDC)—pausing flat registries even for sub-lessee towers that were physically complete.',
+        ],
+      },
+      {
+        id: 'zero-period-and-2026-update',
+        heading:
+          'Sector 150 Noida Flat Registry Update 2026: Amitabh Kant Policy & Sports City Segregation',
+        paragraphs: [
+          'Following the Uttar Pradesh government’s adoption of the Amitabh Kant Committee zero-period rehabilitation framework, Noida Authority began recalculating legacy builder dues by waiving penal interest for the COVID-19 zero-period window (April 2020 to March 2022) and eligible litigation periods. Under this mechanism, developers who deposit 25% of their recalculated dues immediately become eligible for proportional tower-wise registry permissions.',
+          'For Sports City Sector 150 Noida Authority dues specifically, regulatory scrutiny has been stricter because the state government and Allahabad High Court/CAG audits required clear delineation between compliant sub-lessee builders and defaulting master-plot consortiums. As a result, Sector 150 projects in 2026 fall into three distinct registry buckets rather than a single blanket status.',
+        ],
+        table: {
+          headers: [
+            'Project Category in Sector 150',
+            '2026 Registry & OC Status',
+            'Home Loan & Resale Liquidity',
+            'Buyer Action Required',
+          ],
+          rows: [
+            [
+              'Cleared Standalone / Compliant Sub-Lessees',
+              'Active Tripartite Sub-Lease Deeds',
+              'Full Tier-1 Bank Funding · Peak Liquidity',
+              'Verify recent Index-II copy in same tower',
+            ],
+            [
+              'Zero-Period Opted (25% Paid / Under Processing)',
+              'Phased Tower-Wise Registry Opening',
+              'Selective Bank Loans · Moderate Liquidity',
+              'Check Noida Authority recalculation receipt',
+            ],
+            [
+              'Disputed Sports City / Unsettled Consortium Plots',
+              'Registry On Hold Pending Audit / Dues',
+              'Builder-Transfer Resale Only · 8–12% Discount',
+              'Avoid full payout without legal counsel',
+            ],
+          ],
+        },
+      },
+      {
+        id: 'tripartite-sub-lease-process',
+        heading:
+          'How the Sector 150 Noida Tripartite Sub-Lease Deed Works',
+        paragraphs: [
+          'Because Noida Authority retains superior leasehold ownership of land in Sector 150 for 90 years, a first-time flat registry is executed as a Sector 150 Noida tripartite sub-lease deed signed by three parties: Noida Authority (Lessor), the Developer (Lessee), and the Homebuyer (Sub-Lessee). Until Noida Authority issues both a Tower-Wise Occupancy Certificate (OC) and a Financial No-Dues/Permission-to-Register letter, the Sub-Registrar office in Sector 33 cannot register the flat.',
+          'Once a flat is registered under a tripartite sub-lease deed, future resales proceed cleanly through a Transfer Memorandum (TM) issued by Noida Authority followed by a registered Transfer Deed—eliminating dependence on the builder for future ownership transfers.',
+        ],
+        bullets: [
+          'Statutory stamp duty in Gautam Buddh Nagar is 7% (5% base duty + 2% local development cess) on the higher of agreement value or Noida Authority circle rate.',
+          'Registration fee is 1% of the property value, payable online via the IGRSUP portal prior to scheduling the Sector 33 Sub-Registrar appointment.',
+          'Female homebuyers receive a ₹10,000 stamp duty rebate on the first ₹10 lakh of consideration value.',
+          'Ensure the deed captures exact RERA carpet area, allocated covered parking slot, and proportionate undivided land share.',
+        ],
+      },
+      {
+        id: 'five-document-buyer-checklist',
+        heading:
+          '5 Documents to Verify Before Buying a Flat in Sector 150',
+        paragraphs: [
+          'Never rely solely on verbal assurances from sales desks or resale brokers claiming "registry is opening next month." Before transferring a booking token or signing an Agreement to Sell in Sector 150, insist on inspecting five primary records directly:',
+        ],
+        bullets: [
+          'Tower-Specific Occupancy Certificate (OC): Confirm your exact tower number appears on the Noida Authority OC letter—an OC granted to Phase 1 does not authorize registry for Phase 2.',
+          'Noida Authority Financial NDC or Zero-Period Payment Receipt: Ask for written confirmation that the builder has settled land premium dues or cleared the mandatory 25% recalculated installment.',
+          'Sample Registered Index-II Copy: In an occupied society, request a redacted copy of a recently registered sub-lease deed from the same tower to prove active execution at the Sub-Registrar office.',
+          'UP RERA Project Status & Escrow Audit: Search the project’s UPRERAPRJ ID on up-rera.in to check completion extensions, active Recovery Certificates (RCs), and litigation orders.',
+          'Clearance of Builder Transfer & Maintenance Dues: For unregistered resale flats moving on a builder endorsement, confirm transfer charges (typically ₹150–₹400/sq.ft) and check whether any pending farmer compensation or EDC/IDC demand remains unpaid.',
+        ],
+        callout: {
+          title: 'Valuation Reality Check for Sector 150 Buyers',
+          body: 'In Q4 2026, completed towers in Sector 150 with active Noida Authority registries command an 8% to 12% resale premium over comparable unregistered towers—and close faster because SBI, HDFC, and ICICI approve resale mortgages without developer-NOC bottlenecks.',
+        },
+      },
+    ],
+    faqs: [
+      {
+        question:
+          'Is flat registry open in Sector 150 Noida right now in 2026?',
+        answer:
+          'Registry in Sector 150 is project- and tower-specific rather than uniform across the entire sector. Compliant projects and builders that cleared recalculated Noida Authority land dues under the zero-period rehabilitation framework are executing tripartite sub-lease deeds, while disputed Sports City consortium parcels remain on hold until dues and sports-infrastructure compliances are resolved.',
+      },
+      {
+        question:
+          'How can I check Noida Authority registry status for a specific Sector 150 society?',
+        answer:
+          'Request three concrete records from the builder or seller: the Tower-Wise Occupancy Certificate (OC), the Noida Authority Financial No-Dues / Zero-Period Approval letter, and a redacted Index-II copy of a recently registered apartment in the same tower. You can also verify project compliance on up-rera.in and confirm active sub-lease execution via the Sector 33 Sub-Registrar records.',
+      },
+      {
+        question:
+          'Can I buy a resale flat in Sector 150 if registry is not yet open?',
+        answer:
+          'Yes, unregistered flats in Sector 150 can be purchased via builder endorsement (transfer of allotment), and they often trade at an 8%–12% discount to registered towers. However, bank loan options are narrower, builder transfer fees apply, and legal title remains contingent on the developer clearing Noida Authority dues—so legal due diligence is essential.',
+      },
+      {
+        question:
+          'What is the stamp duty and registration fee for a Sector 150 flat registry?',
+        answer:
+          'In Noida (Gautam Buddh Nagar), statutory closing costs total 8% of the property value (7% stamp duty including local cess plus 1% registration charge), calculated on the higher of agreement value or circle rate. Female buyers qualify for a ₹10,000 stamp duty rebate on the first ₹10 lakh.',
+      },
+    ],
+    cta: {
+      heading:
+        'Check Registry & Noida Authority NDC Status of Any Sector 150 Project',
+      description:
+        'Share the Sector 150 society and tower you are considering. Our advisory desk sends a factual brief covering UP RERA ID, OC standing, registry eligibility, and registered vs. resale pricing.',
+      defaultSector: 'Sector 150 & Noida Expressway',
+      defaultBudget: '₹2.5 Cr – ₹4.5 Cr',
+      buttonLabel: 'Verify Sector 150 Registry Status',
+    },
+  },
+  {
     slug: 'luxury-flats-noida-expressway-sector-150-buyers-guide',
     primaryKeyword: 'luxury flats in Noida Expressway',
     relatedKeywords: [
