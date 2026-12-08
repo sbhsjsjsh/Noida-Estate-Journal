@@ -23,6 +23,7 @@ const PROPERTY_TYPES = [
 ];
 
 const SECTOR_OPTIONS = [
+  'Sector 104 & Sector 107 Noida',
   'Sector 105 & Expressway Plotted Sectors',
   'Sector 150 & Noida Expressway',
   'Greater Noida West (Noida Extension)',
