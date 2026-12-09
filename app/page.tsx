@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { BLOG_POSTS, formatDisplayDate } from '@/lib/blog-posts';
+import { SITE_CONFIG } from '@/lib/site-config';
 import EditorialImage from '@/components/EditorialImage';
 import BuyerEnquiryForm from '@/components/BuyerEnquiryForm';
 
@@ -32,15 +33,35 @@ export default function HomePage() {
   const secondaryPosts = BLOG_POSTS.slice(1, 4);
   const allArchivePosts = BLOG_POSTS;
 
+  const websiteJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE_CONFIG.url}/#website`,
+    name: SITE_CONFIG.name,
+    alternateName: [...SITE_CONFIG.alternateNames],
+    url: `${SITE_CONFIG.url}/`,
+    description: SITE_CONFIG.description,
+    inLanguage: 'en-IN',
+    publisher: {
+      '@id': `${SITE_CONFIG.url}/#organization`,
+    },
+  };
+
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(websiteJsonLd),
+        }}
+      />
       {/* Hero / Lead Editorial Section */}
       <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 lg:pt-14 lg:pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
               <p className="text-xs font-medium text-[#14532D]">
-                Noida Real Estate Research · Q4 2026 Edition
+                {SITE_CONFIG.name} · Q4 2026 Research Edition
               </p>
               <h1 className="mt-3 font-serif text-[clamp(2.25rem,4vw,3.35rem)] font-medium leading-[1.1] tracking-tight text-[#111315]">
                 Verified Noida Property Guides for Informed Homebuyers.

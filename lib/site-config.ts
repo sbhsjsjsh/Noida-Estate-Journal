@@ -1,5 +1,11 @@
 export const SITE_CONFIG = {
   name: 'Noida Estate Journal',
+  shortName: 'NEJ',
+  alternateNames: [
+    'NEJ',
+    'Noida Estate Journal India',
+    'NoidaEstateJournal',
+  ],
   tagline: 'Independent Property Research & Buyer Advisory for Noida NCR',
   /**
    * Production domain used automatically by /robots.txt, /sitemap.xml,
@@ -22,7 +28,7 @@ export const SITE_CONFIG = {
 export function getCanonicalUrl(path = ''): string {
   const normalizedPath = path.startsWith('/') ? path : `/${path}`;
   if (normalizedPath === '/') {
-    return SITE_CONFIG.url;
+    return `${SITE_CONFIG.url}/`;
   }
   return `${SITE_CONFIG.url}${normalizedPath}`;
 }

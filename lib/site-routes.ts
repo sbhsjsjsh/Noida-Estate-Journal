@@ -140,6 +140,17 @@ export function getLiveSiteRoutes(): SiteRouteEntry[] {
       metaDescription: `User-Agent: * · Allow: / · Sitemap: ${SITE_CONFIG.url}/sitemap.xml`,
       updatedAt: latestPostUpdate,
     },
+    {
+      id: 'seo-manifest',
+      title: 'Web App Manifest (Site Name & Icons)',
+      slug: '/manifest.webmanifest',
+      fullUrl: getCanonicalUrl('/manifest.webmanifest'),
+      category: 'SEO Feed',
+      status: 'Live',
+      indexed: true,
+      metaDescription: `Declares "${SITE_CONFIG.name}" as site name and registers 192×192 PNG brand favicon for Google Search and mobile devices.`,
+      updatedAt: latestPostUpdate,
+    },
   ];
 
   return [...blogEntries, ...corePages, ...seoFeeds];

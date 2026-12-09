@@ -138,8 +138,15 @@ export function buildBlogPostJsonLd(post: BlogPost) {
     },
     publisher: {
       '@type': 'Organization',
+      '@id': `${SITE_CONFIG.url}/#organization`,
       name: SITE_CONFIG.name,
-      url: SITE_CONFIG.url,
+      url: `${SITE_CONFIG.url}/`,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_CONFIG.url}/icon`,
+        width: 192,
+        height: 192,
+      },
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
@@ -167,8 +174,8 @@ export function buildBlogPostJsonLd(post: BlogPost) {
       {
         '@type': 'ListItem',
         position: 1,
-        name: 'Home',
-        item: SITE_CONFIG.url,
+        name: SITE_CONFIG.name,
+        item: `${SITE_CONFIG.url}/`,
       },
       {
         '@type': 'ListItem',

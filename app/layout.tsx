@@ -29,12 +29,17 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
+  applicationName: SITE_CONFIG.name,
+  authors: [{ name: SITE_CONFIG.name, url: `${SITE_CONFIG.url}/` }],
+  creator: SITE_CONFIG.name,
+  publisher: SITE_CONFIG.name,
   title: {
     default: 'Noida Estate Journal – Noida Real Estate Guides & Rates',
     template: '%s | Noida Estate Journal',
   },
   description: SITE_CONFIG.description,
   keywords: [
+    'Noida Estate Journal',
     'Noida real estate',
     'Noida property rates 2026',
     'Noida Expressway luxury flats',
@@ -43,12 +48,17 @@ export const metadata: Metadata = {
     'UP RERA check Noida',
   ],
   alternates: {
-    canonical: SITE_CONFIG.url,
+    canonical: `${SITE_CONFIG.url}/`,
+  },
+  appleWebApp: {
+    capable: true,
+    title: SITE_CONFIG.name,
+    statusBarStyle: 'default',
   },
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    url: SITE_CONFIG.url,
+    url: `${SITE_CONFIG.url}/`,
     siteName: SITE_CONFIG.name,
     title: 'Noida Estate Journal – Noida Real Estate Guides & Rates',
     description: SITE_CONFIG.description,
@@ -81,8 +91,16 @@ export default function RootLayout({
   const organizationJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': `${SITE_CONFIG.url}/#organization`,
     name: SITE_CONFIG.name,
-    url: SITE_CONFIG.url,
+    alternateName: SITE_CONFIG.shortName,
+    url: `${SITE_CONFIG.url}/`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE_CONFIG.url}/icon`,
+      width: 192,
+      height: 192,
+    },
     description: SITE_CONFIG.description,
     email: SITE_CONFIG.email,
     telephone: SITE_CONFIG.phoneDisplay,
@@ -93,19 +111,6 @@ export default function RootLayout({
       addressRegion: 'Uttar Pradesh',
       postalCode: '201313',
       addressCountry: 'IN',
-    },
-  };
-
-  const websiteJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: SITE_CONFIG.name,
-    url: SITE_CONFIG.url,
-    description: SITE_CONFIG.description,
-    inLanguage: 'en-IN',
-    publisher: {
-      '@type': 'Organization',
-      name: SITE_CONFIG.name,
     },
   };
 
@@ -122,12 +127,6 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(organizationJsonLd),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(websiteJsonLd),
           }}
         />
         <SiteHeader />
