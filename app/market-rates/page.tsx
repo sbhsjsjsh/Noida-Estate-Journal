@@ -7,13 +7,14 @@ import BuyerEnquiryForm from '@/components/BuyerEnquiryForm';
 export const metadata = buildPageMetadata({
   title: 'Noida Property Rates 2026: Sector-Wise Price Matrix',
   description:
-    'Check updated Q4 2026 Noida property rates per sq.ft and per sq.m across Noida Expressway, Greater Noida West, YEIDA plots, and Sector 62/142 offices.',
+    'Check updated Q4 2026 Noida property rates per sq.ft and sq.m across Noida Expressway, Greater Noida West, YEIDA plots & offices on Noida Estate Journal.',
   path: '/market-rates',
   keywords: [
     'Noida property rates 2026',
     'Noida per sq ft price',
     'Noida commercial rental yield',
     'YEIDA plot rates 2026',
+    'Noida Estate Journal',
   ],
 });
 

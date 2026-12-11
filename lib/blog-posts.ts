@@ -1,67 +1,27 @@
-export type BlogCategory =
-  | 'Luxury Residential'
-  | 'Ready to Move'
-  | 'Plots & Land'
-  | 'Commercial'
-  | 'Legal & RERA';
+import type {
+  ArticleFaq,
+  ArticleSection,
+  ArticleTable,
+  BlogCategory,
+  BlogPost,
+  BlogPostSummary,
+} from '@/lib/blog-types';
+import {
+  getAllPseoSlugs,
+  getPseoPostBySlug,
+  getRelatedPseoSummaries,
+  PSEO_POST_SUMMARIES,
+} from '@/lib/pseo-engine';
+import { ensureBrandInDescription, ensureBrandInTitle } from '@/lib/seo';
 
-export interface ArticleTable {
-  headers: string[];
-  rows: string[][];
-}
-
-export interface ArticleSection {
-  id: string;
-  heading: string;
-  paragraphs: string[];
-  bullets?: string[];
-  table?: ArticleTable;
-  callout?: {
-    title: string;
-    body: string;
-  };
-}
-
-export interface ArticleFaq {
-  question: string;
-  answer: string;
-}
-
-export interface BlogPost {
-  slug: string;
-  primaryKeyword: string;
-  relatedKeywords: string[];
-  metaTitle: string;
-  metaDescription: string;
-  h1: string;
-  excerpt: string;
-  category: BlogCategory;
-  microMarket: string;
-  publishedAt: string;
-  updatedAt: string;
-  readTime: string;
-  featured?: boolean;
-  author: {
-    name: string;
-    role: string;
-  };
-  heroImage: string;
-  heroImageAlt: string;
-  heroImageCaption: string;
-  priceSnapshot: {
-    label: string;
-    value: string;
-  }[];
-  sections: ArticleSection[];
-  faqs: ArticleFaq[];
-  cta: {
-    heading: string;
-    description: string;
-    defaultSector: string;
-    defaultBudget: string;
-    buttonLabel: string;
-  };
-}
+export type {
+  ArticleFaq,
+  ArticleSection,
+  ArticleTable,
+  BlogCategory,
+  BlogPost,
+  BlogPostSummary,
+};
 
 export const BLOG_POSTS: BlogPost[] = [
   {
@@ -1492,21 +1452,74 @@ export const BLOG_CATEGORIES: BlogCategory[] = [
   'Legal & RERA',
 ];
 
+const PILLAR_BY_SLUG = new Map<string, BlogPost>(
+  BLOG_POSTS.map((post) => [post.slug, post])
+);
+
+const PILLAR_SUMMARIES: BlogPostSummary[] = BLOG_POSTS.map((post) => ({
+  slug: post.slug,
+  primaryKeyword: post.primaryKeyword,
+  relatedKeywords: post.relatedKeywords,
+  metaTitle: ensureBrandInTitle(post.metaTitle),
+  metaDescription: ensureBrandInDescription(post.metaDescription),
+  h1: post.h1,
+  excerpt: post.excerpt,
+  category: post.category,
+  microMarket: post.microMarket,
+  publishedAt: post.publishedAt,
+  updatedAt: post.updatedAt,
+  readTime: post.readTime,
+  heroImage: post.heroImage,
+  heroImageAlt: post.heroImageAlt,
+  featured: post.featured,
+  isProgrammatic: false,
+}));
+
+const ALL_POST_SUMMARIES: BlogPostSummary[] = [
+  ...PILLAR_SUMMARIES,
+  ...PSEO_POST_SUMMARIES,
+];
+
+export function getAllPostSummaries(): BlogPostSummary[] {
+  return ALL_POST_SUMMARIES;
+}
+
+export function getTotalBlogPostCount(): number {
+  return ALL_POST_SUMMARIES.length;
+}
+
 export function getPostBySlug(slug: string): BlogPost | undefined {
-  return BLOG_POSTS.find((post) => post.slug === slug);
+  const pillar = PILLAR_BY_SLUG.get(slug);
+  if (pillar) {
+    return {
+      ...pillar,
+      metaTitle: ensureBrandInTitle(pillar.metaTitle),
+      metaDescription: ensureBrandInDescription(pillar.metaDescription),
+    };
+  }
+  return getPseoPostBySlug(slug);
 }
 
 export function getAllSlugs(): string[] {
-  return BLOG_POSTS.map((post) => post.slug);
+  return [...BLOG_POSTS.map((post) => post.slug), ...getAllPseoSlugs()];
 }
 
-export function getRelatedPosts(currentSlug: string, limit = 3): BlogPost[] {
-  const current = getPostBySlug(currentSlug);
-  const others = BLOG_POSTS.filter((post) => post.slug !== currentSlug);
+export function getRelatedPosts(
+  currentSlug: string,
+  limit = 3
+): BlogPostSummary[] {
+  if (!PILLAR_BY_SLUG.has(currentSlug)) {
+    return getRelatedPseoSummaries(currentSlug, limit);
+  }
+
+  const current = PILLAR_BY_SLUG.get(currentSlug);
+  const others = PILLAR_SUMMARIES.filter((post) => post.slug !== currentSlug);
   if (!current) return others.slice(0, limit);
 
   const sameCategory = others.filter((p) => p.category === current.category);
-  const differentCategory = others.filter((p) => p.category !== current.category);
+  const differentCategory = others.filter(
+    (p) => p.category !== current.category
+  );
   return [...sameCategory, ...differentCategory].slice(0, limit);
 }
 

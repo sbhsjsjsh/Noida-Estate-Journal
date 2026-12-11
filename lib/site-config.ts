@@ -16,7 +16,7 @@ export const SITE_CONFIG = {
     'https://noida-estate-journal.vercel.app'
   ).replace(/\/+$/, ''),
   description:
-    'In-depth Noida real estate guides, sector-wise property rates, UP RERA verification checklists, and direct buyer advisory across Noida Expressway, Greater Noida West, and Yamuna Expressway.',
+    'Noida Estate Journal delivers verified Noida real estate guides, sector-wise property rates, UP RERA checklists, and buyer advisory across Noida Expressway, Greater Noida West, and YEIDA.',
   email: 'advisory@noidaestatejournal.com',
   phoneDisplay: '+91 98110 42780',
   phoneHref: '+919811042780',

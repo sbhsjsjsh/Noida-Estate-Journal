@@ -53,16 +53,19 @@ export default function BuyerEnquiryForm({
   sourceSlug = 'direct',
   compact = false,
 }: BuyerEnquiryFormProps) {
+  const sectorOptions = SECTOR_OPTIONS.includes(defaultSector)
+    ? SECTOR_OPTIONS
+    : [defaultSector, ...SECTOR_OPTIONS];
+  const budgetOptions = BUDGET_OPTIONS.includes(defaultBudget)
+    ? BUDGET_OPTIONS
+    : [defaultBudget, ...BUDGET_OPTIONS];
+
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [propertyType, setPropertyType] = useState(PROPERTY_TYPES[0]);
-  const [sector, setSector] = useState(
-    SECTOR_OPTIONS.includes(defaultSector) ? defaultSector : SECTOR_OPTIONS[0]
-  );
-  const [budget, setBudget] = useState(
-    BUDGET_OPTIONS.includes(defaultBudget) ? defaultBudget : BUDGET_OPTIONS[2]
-  );
+  const [sector, setSector] = useState(defaultSector || sectorOptions[0]);
+  const [budget, setBudget] = useState(defaultBudget || budgetOptions[2]);
   const [notes, setNotes] = useState('');
 
   const [submitting, setSubmitting] = useState(false);
@@ -284,7 +287,7 @@ export default function BuyerEnquiryForm({
                 onChange={(e) => setSector(e.target.value)}
                 className="w-full min-h-[44px] rounded-md border border-[#D4D6D9] bg-white px-3 py-2 text-sm text-[#111315] focus:border-[#14532D] focus:outline-none focus:ring-1 focus:ring-[#14532D]"
               >
-                {SECTOR_OPTIONS.map((opt) => (
+                {sectorOptions.map((opt) => (
                   <option key={opt} value={opt}>
                     {opt}
                   </option>
@@ -305,7 +308,7 @@ export default function BuyerEnquiryForm({
                 onChange={(e) => setBudget(e.target.value)}
                 className="w-full min-h-[44px] rounded-md border border-[#D4D6D9] bg-white px-3 py-2 text-sm text-[#111315] focus:border-[#14532D] focus:outline-none focus:ring-1 focus:ring-[#14532D]"
               >
-                {BUDGET_OPTIONS.map((opt) => (
+                {budgetOptions.map((opt) => (
                   <option key={opt} value={opt}>
                     {opt}
                   </option>

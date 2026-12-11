@@ -6,7 +6,10 @@ import {
   AlertCircle,
   Check,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Copy,
+  Download,
   ExternalLink,
   Eye,
   EyeOff,
@@ -32,6 +35,12 @@ interface AdminRoutesResponse {
     blogSlugs: number;
     corePages: number;
     seoFeeds: number;
+  };
+  pagination: {
+    page: number;
+    limit: number;
+    totalFiltered: number;
+    totalPages: number;
   };
   routes: SiteRouteEntry[];
 }
@@ -61,6 +70,8 @@ export default function AdminDashboardClient() {
   const [viewMode, setViewMode] = useState<ViewMode>('table');
   const [categoryFilter, setCategoryFilter] = useState<FilterTab>('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const [page, setPage] = useState(1);
+  const [exportingCsv, setExportingCsv] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -84,38 +95,50 @@ export default function AdminDashboardClient() {
     };
   }, []);
 
-  const loadRoutes = useCallback(async (activeToken: string) => {
-    setLoadingRoutes(true);
-    setRoutesError(null);
-    try {
-      const res = await fetch('/api/admin/routes', {
-        method: 'GET',
-        headers: {
-          Authorization: `Bearer ${activeToken}`,
-        },
-        cache: 'no-store',
-      });
+  const loadRoutes = useCallback(
+    async (
+      activeToken: string,
+      opts?: { category?: FilterTab; search?: string; page?: number }
+    ) => {
+      setLoadingRoutes(true);
+      setRoutesError(null);
+      try {
+        const params = new URLSearchParams({
+          category: opts?.category ?? categoryFilter,
+          search: opts?.search ?? searchQuery,
+          page: String(opts?.page ?? page),
+          limit: '50',
+        });
+        const res = await fetch(`/api/admin/routes?${params.toString()}`, {
+          method: 'GET',
+          headers: {
+            Authorization: `Bearer ${activeToken}`,
+          },
+          cache: 'no-store',
+        });
 
-      if (res.status === 401) {
-        setToken(null);
-        setData(null);
-        setAuthError('Your admin session expired. Please sign in again.');
-        return;
+        if (res.status === 401) {
+          setToken(null);
+          setData(null);
+          setAuthError('Your admin session expired. Please sign in again.');
+          return;
+        }
+
+        if (!res.ok) {
+          setRoutesError('Unable to load route inventory. Please try again.');
+          return;
+        }
+
+        const json = (await res.json()) as AdminRoutesResponse;
+        setData(json);
+      } catch {
+        setRoutesError('Network error while fetching live site routes.');
+      } finally {
+        setLoadingRoutes(false);
       }
-
-      if (!res.ok) {
-        setRoutesError('Unable to load route inventory. Please try again.');
-        return;
-      }
-
-      const json = (await res.json()) as AdminRoutesResponse;
-      setData(json);
-    } catch {
-      setRoutesError('Network error while fetching live site routes.');
-    } finally {
-      setLoadingRoutes(false);
-    }
-  }, []);
+    },
+    [categoryFilter, searchQuery, page]
+  );
 
   async function handleAuthSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -168,7 +191,12 @@ export default function AdminDashboardClient() {
         setAuthMode('claimed');
       }
       setToken(json.token);
-      await loadRoutes(json.token);
+      setPage(1);
+      await loadRoutes(json.token, {
+        category: 'All',
+        search: '',
+        page: 1,
+      });
     } catch {
       setAuthError('Unable to reach authentication server.');
     } finally {
@@ -195,27 +223,58 @@ export default function AdminDashboardClient() {
   }
 
   const filteredRoutes = useMemo(() => {
-    if (!data) return [];
-    const q = searchQuery.trim().toLowerCase();
-    return data.routes.filter((route) => {
-      if (categoryFilter !== 'All' && route.category !== categoryFilter) {
-        return false;
-      }
-      if (!q) return true;
-      const haystack = [
-        route.title,
-        route.metaDescription,
-        route.slug,
-        route.fullUrl,
-        route.category,
-        route.primaryKeyword || '',
-        ...(route.relatedKeywords || []),
-      ]
-        .join(' ')
-        .toLowerCase();
-      return haystack.includes(q);
-    });
-  }, [data, categoryFilter, searchQuery]);
+    return data?.routes ?? [];
+  }, [data]);
+
+  async function handleCopyAllFiltered() {
+    if (!token) return;
+    try {
+      const params = new URLSearchParams({
+        category: categoryFilter,
+        search: searchQuery,
+        export: 'urls',
+      });
+      const res = await fetch(`/api/admin/routes?${params.toString()}`, {
+        headers: { Authorization: `Bearer ${token}` },
+        cache: 'no-store',
+      });
+      if (!res.ok) return;
+      const text = await res.text();
+      await handleCopy(text, 'copy-all');
+    } catch {
+      // Ignore network/clipboard error
+    }
+  }
+
+  async function handleExportCsv() {
+    if (!token) return;
+    setExportingCsv(true);
+    try {
+      const params = new URLSearchParams({
+        category: categoryFilter,
+        search: searchQuery,
+        export: 'csv',
+      });
+      const res = await fetch(`/api/admin/routes?${params.toString()}`, {
+        headers: { Authorization: `Bearer ${token}` },
+        cache: 'no-store',
+      });
+      if (!res.ok) return;
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'noida-estate-journal-routes.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    } catch {
+      // Ignore download failure
+    } finally {
+      setExportingCsv(false);
+    }
+  }
 
   async function handleCopy(text: string, id: string) {
     try {
@@ -455,7 +514,17 @@ export default function AdminDashboardClient() {
                   type="button"
                   role="tab"
                   aria-selected={active}
-                  onClick={() => setCategoryFilter(tab)}
+                  onClick={() => {
+                    setCategoryFilter(tab);
+                    setPage(1);
+                    if (token) {
+                      void loadRoutes(token, {
+                        category: tab,
+                        search: searchQuery,
+                        page: 1,
+                      });
+                    }
+                  }}
                   className={`px-3 py-2 min-h-[40px] text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                     active
                       ? 'bg-white text-[#111315] border border-[#E5E5E2] shadow-xs'
@@ -469,21 +538,53 @@ export default function AdminDashboardClient() {
           )}
         </div>
 
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-          <div className="relative flex-1 sm:w-64">
-            <Search
-              className="w-4 h-4 text-[#646B73] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-              aria-hidden="true"
-            />
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search title, slug, keyword..."
-              aria-label="Search live routes"
-              className="w-full min-h-[42px] pl-9 pr-3 py-2 rounded-md border border-[#D4D6D9] bg-white text-sm text-[#111315] placeholder:text-[#8A9199] focus:border-[#14532D] focus:outline-none focus:ring-1 focus:ring-[#14532D]"
-            />
-          </div>
+        <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              setPage(1);
+              if (token) {
+                void loadRoutes(token, {
+                  category: categoryFilter,
+                  search: searchQuery,
+                  page: 1,
+                });
+              }
+            }}
+            className="relative flex-1 sm:w-64 flex items-center gap-1.5"
+          >
+            <div className="relative flex-1">
+              <Search
+                className="w-4 h-4 text-[#646B73] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => {
+                  const next = e.target.value;
+                  setSearchQuery(next);
+                  if (next === '' && token) {
+                    setPage(1);
+                    void loadRoutes(token, {
+                      category: categoryFilter,
+                      search: '',
+                      page: 1,
+                    });
+                  }
+                }}
+                placeholder="Search title, slug, sector..."
+                aria-label="Search live routes"
+                className="w-full min-h-[42px] pl-9 pr-3 py-2 rounded-md border border-[#D4D6D9] bg-white text-sm text-[#111315] placeholder:text-[#8A9199] focus:border-[#14532D] focus:outline-none focus:ring-1 focus:ring-[#14532D]"
+              />
+            </div>
+            <button
+              type="submit"
+              className="px-3 py-2 min-h-[42px] rounded-md border border-[#D4D6D9] bg-[#F7F7F5] hover:bg-white text-xs font-medium text-[#111315] whitespace-nowrap"
+            >
+              Find
+            </button>
+          </form>
 
           {/* Table / List View Switcher */}
           <div
@@ -522,13 +623,8 @@ export default function AdminDashboardClient() {
 
           <button
             type="button"
-            onClick={() =>
-              handleCopy(
-                filteredRoutes.map((r) => r.fullUrl).join('\n'),
-                'copy-all'
-              )
-            }
-            disabled={filteredRoutes.length === 0}
+            onClick={handleCopyAllFiltered}
+            disabled={!data || data.pagination.totalFiltered === 0}
             className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[42px] rounded-md bg-[#14532D] hover:bg-[#0F3F22] disabled:opacity-50 text-xs font-medium text-white transition-colors whitespace-nowrap shrink-0"
           >
             {copiedId === 'copy-all' ? (
@@ -539,12 +635,42 @@ export default function AdminDashboardClient() {
             ) : (
               <>
                 <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Copy All URLs</span>
+                <span>
+                  Copy All (
+                  {data?.pagination.totalFiltered.toLocaleString('en-IN') ?? 0})
+                </span>
               </>
             )}
           </button>
+
+          <button
+            type="button"
+            onClick={handleExportCsv}
+            disabled={
+              exportingCsv || !data || data.pagination.totalFiltered === 0
+            }
+            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[42px] rounded-md border border-[#D4D6D9] bg-white hover:border-[#14532D] hover:text-[#14532D] disabled:opacity-50 text-xs font-medium text-[#111315] transition-colors whitespace-nowrap shrink-0"
+          >
+            <Download className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>{exportingCsv ? 'Exporting...' : 'Export CSV'}</span>
+          </button>
         </div>
       </div>
+
+      {/* Pagination Status Strip */}
+      {data && (
+        <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#646B73]">
+          <p className="font-mono tabular-nums">
+            Showing page {data.pagination.page} of {data.pagination.totalPages}{' '}
+            ({data.pagination.totalFiltered.toLocaleString('en-IN')} matching
+            routes · 50 per page)
+          </p>
+          <p>
+            Every route displays full untruncated Meta Title &amp; Meta
+            Description with Noida Estate Journal branding.
+          </p>
+        </div>
+      )}
 
       {/* Error / Loading / Empty / Populated States */}
       {routesError && (
@@ -576,6 +702,14 @@ export default function AdminDashboardClient() {
             onClick={() => {
               setCategoryFilter('All');
               setSearchQuery('');
+              setPage(1);
+              if (token) {
+                void loadRoutes(token, {
+                  category: 'All',
+                  search: '',
+                  page: 1,
+                });
+              }
             }}
             className="mt-4 inline-flex items-center justify-center px-4 py-2 min-h-[40px] rounded-md bg-[#14532D] text-xs font-medium text-white hover:bg-[#0F3F22]"
           >
@@ -603,7 +737,12 @@ export default function AdminDashboardClient() {
                   className="hover:bg-[#FAFAF8] transition-colors align-top"
                 >
                   <td className="py-4 px-4 font-mono tabular-nums text-xs text-[#646B73]">
-                    {String(idx + 1).padStart(2, '0')}
+                    {String(
+                      ((data?.pagination.page ?? 1) - 1) *
+                        (data?.pagination.limit ?? 50) +
+                        idx +
+                        1
+                    ).padStart(2, '0')}
                   </td>
                   <td className="py-4 px-4">
                     {route.category === 'SEO Feed' ? (
@@ -873,6 +1012,67 @@ export default function AdminDashboardClient() {
             </li>
           ))}
         </ol>
+      )}
+
+      {/* Server-Backed Pagination Footer */}
+      {data && data.pagination.totalPages > 1 && (
+        <nav
+          aria-label="Admin routes pagination"
+          className="mt-8 pt-6 border-t border-[#E5E5E2] flex flex-col sm:flex-row items-center justify-between gap-4"
+        >
+          <p className="text-xs font-mono tabular-nums text-[#646B73]">
+            Page {data.pagination.page} of {data.pagination.totalPages} ·{' '}
+            {data.pagination.totalFiltered.toLocaleString('en-IN')} routes
+          </p>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={loadingRoutes || data.pagination.page <= 1}
+              onClick={() => {
+                const next = Math.max(1, data.pagination.page - 1);
+                setPage(next);
+                if (token) {
+                  void loadRoutes(token, {
+                    category: categoryFilter,
+                    search: searchQuery,
+                    page: next,
+                  });
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[42px] rounded-md border border-[#D4D6D9] bg-white text-xs font-medium text-[#111315] hover:border-[#14532D] hover:text-[#14532D] disabled:opacity-40"
+            >
+              <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+              <span>Previous</span>
+            </button>
+            <button
+              type="button"
+              disabled={
+                loadingRoutes ||
+                data.pagination.page >= data.pagination.totalPages
+              }
+              onClick={() => {
+                const next = Math.min(
+                  data.pagination.totalPages,
+                  data.pagination.page + 1
+                );
+                setPage(next);
+                if (token) {
+                  void loadRoutes(token, {
+                    category: categoryFilter,
+                    search: searchQuery,
+                    page: next,
+                  });
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[42px] rounded-md bg-[#14532D] hover:bg-[#0F3F22] text-xs font-medium text-white disabled:opacity-40"
+            >
+              <span>Next</span>
+              <ChevronRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+        </nav>
       )}
     </div>
   );

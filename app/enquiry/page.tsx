@@ -6,12 +6,13 @@ import BuyerEnquiryForm from '@/components/BuyerEnquiryForm';
 export const metadata = buildPageMetadata({
   title: 'Noida Property Buyer Enquiry & RERA Verification Desk',
   description:
-    'Submit a Noida property buyer enquiry for RERA-checked luxury flats, ready-to-move 3 BHK homes, YEIDA plots, or commercial offices with zero brokerage.',
+    'Submit a Noida property buyer enquiry on Noida Estate Journal for RERA-checked luxury flats, ready 3 BHK homes, YEIDA plots, or offices with zero brokerage.',
   path: '/enquiry',
   keywords: [
     'Noida property buyer enquiry',
     'Noida real estate advisory',
     'UP RERA verification Noida',
+    'Noida Estate Journal',
   ],
 });
 

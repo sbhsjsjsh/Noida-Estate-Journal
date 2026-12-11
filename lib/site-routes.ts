@@ -1,4 +1,5 @@
-import { BLOG_POSTS } from '@/lib/blog-posts';
+import { getAllPostSummaries } from '@/lib/blog-posts';
+import { ensureBrandInDescription, ensureBrandInTitle } from '@/lib/seo';
 import { getCanonicalUrl, SITE_CONFIG } from '@/lib/site-config';
 
 export type RouteCategory = 'SEO Blog' | 'Core Page' | 'SEO Feed';
@@ -17,10 +18,15 @@ export interface SiteRouteEntry {
   updatedAt: string;
 }
 
+let cachedRoutes: SiteRouteEntry[] | null = null;
+
 export function getLiveSiteRoutes(): SiteRouteEntry[] {
-  const latestPostUpdate = BLOG_POSTS.reduce((latest, post) => {
+  if (cachedRoutes) return cachedRoutes;
+
+  const allPosts = getAllPostSummaries();
+  const latestPostUpdate = allPosts.reduce((latest, post) => {
     return post.updatedAt > latest ? post.updatedAt : latest;
-  }, '2026-12-07');
+  }, '2026-12-11');
 
   const corePages: SiteRouteEntry[] = [
     {
@@ -31,80 +37,95 @@ export function getLiveSiteRoutes(): SiteRouteEntry[] {
       category: 'Core Page',
       status: 'Live',
       indexed: true,
-      primaryKeyword: 'Noida real estate',
-      metaDescription: SITE_CONFIG.description,
+      primaryKeyword: 'Noida real estate · Noida Estate Journal',
+      metaDescription: ensureBrandInDescription(SITE_CONFIG.description),
       updatedAt: latestPostUpdate,
     },
     {
       id: 'core-blog',
-      title: 'Noida Real Estate Guides & Property Blog',
+      title: ensureBrandInTitle(
+        '3,000+ Noida Real Estate Guides & Sector Reports'
+      ),
       slug: '/blog',
       fullUrl: getCanonicalUrl('/blog'),
       category: 'Core Page',
       status: 'Live',
       indexed: true,
       primaryKeyword: 'Noida real estate blog',
-      metaDescription:
-        'Browse verified Noida real estate SEO guides covering Sector 150 luxury flats, Greater Noida West 3 BHK resale, YEIDA plots near Jewar Airport, and UP RERA checks.',
+      metaDescription: ensureBrandInDescription(
+        'Browse 3,010 verified Noida real estate SEO guides on Noida Estate Journal covering 60 Noida, Greater Noida West & YEIDA sectors, 2026 rates, plots, and UP RERA.'
+      ),
       updatedAt: latestPostUpdate,
     },
     {
       id: 'core-sectors',
-      title: 'Noida Real Estate Sectors & Micro-Markets Guide',
+      title: ensureBrandInTitle(
+        'Noida Real Estate Sectors & Micro-Markets Guide'
+      ),
       slug: '/sectors',
       fullUrl: getCanonicalUrl('/sectors'),
       category: 'Core Page',
       status: 'Live',
       indexed: true,
       primaryKeyword: 'best sectors in Noida to buy property',
-      metaDescription:
-        'Compare top Noida real estate sectors including Sector 150, Sector 128, Greater Noida West, YEIDA Sector 18 & 20, and Sector 62 with metro access and 2026 rates.',
+      metaDescription: ensureBrandInDescription(
+        'Compare top Noida sectors on Noida Estate Journal—Sector 150, Sector 128, Greater Noida West, YEIDA Sector 18 & 20, and Sector 62 with metro access and 2026 rates.'
+      ),
       updatedAt: latestPostUpdate,
     },
     {
       id: 'core-market-rates',
-      title: 'Noida Property Rates 2026: Sector-Wise Price Matrix',
+      title: ensureBrandInTitle(
+        'Noida Property Rates 2026: Sector-Wise Price Matrix'
+      ),
       slug: '/market-rates',
       fullUrl: getCanonicalUrl('/market-rates'),
       category: 'Core Page',
       status: 'Live',
       indexed: true,
       primaryKeyword: 'Noida property rates 2026',
-      metaDescription:
-        'Check updated Q4 2026 Noida property rates per sq.ft and per sq.m across Noida Expressway, Greater Noida West, YEIDA plots, and Sector 62/142 offices.',
+      metaDescription: ensureBrandInDescription(
+        'Check updated Q4 2026 Noida property rates per sq.ft and sq.m across Noida Expressway, Greater Noida West, YEIDA plots & offices on Noida Estate Journal.'
+      ),
       updatedAt: latestPostUpdate,
     },
     {
       id: 'core-enquiry',
-      title: 'Noida Property Buyer Enquiry & RERA Verification Desk',
+      title: ensureBrandInTitle(
+        'Noida Property Buyer Enquiry & RERA Verification Desk'
+      ),
       slug: '/enquiry',
       fullUrl: getCanonicalUrl('/enquiry'),
       category: 'Core Page',
       status: 'Live',
       indexed: true,
       primaryKeyword: 'Noida property buyer enquiry',
-      metaDescription:
-        'Submit a Noida property buyer enquiry for RERA-checked luxury flats, ready-to-move 3 BHK homes, YEIDA plots, or commercial offices with zero brokerage.',
+      metaDescription: ensureBrandInDescription(
+        'Submit a Noida property buyer enquiry on Noida Estate Journal for RERA-checked luxury flats, ready 3 BHK homes, YEIDA plots, or offices with zero brokerage.'
+      ),
       updatedAt: latestPostUpdate,
     },
     {
       id: 'core-about',
-      title: 'About Noida Estate Journal & Editorial Standards',
+      title: ensureBrandInTitle(
+        'About Noida Estate Journal & Editorial Standards'
+      ),
       slug: '/about',
       fullUrl: getCanonicalUrl('/about'),
       category: 'Core Page',
       status: 'Live',
       indexed: true,
       primaryKeyword: 'Noida Estate Journal',
-      metaDescription:
-        'Learn how Noida Estate Journal verifies Noida property rates, UP RERA records, Noida Authority registry status, and publishes structured SEO buyer guides.',
+      metaDescription: ensureBrandInDescription(
+        'Learn how Noida Estate Journal verifies Noida property rates, UP RERA records, Noida Authority registry status, and publishes structured SEO buyer guides.'
+      ),
       updatedAt: latestPostUpdate,
     },
   ];
 
-  const blogEntries: SiteRouteEntry[] = BLOG_POSTS.map((post) => ({
+  const blogEntries: SiteRouteEntry[] = allPosts.map((post) => ({
     id: `blog-${post.slug}`,
-    title: post.metaTitle,
+    title: ensureBrandInTitle(post.metaTitle),
     slug: `/blog/${post.slug}`,
     fullUrl: getCanonicalUrl(`/blog/${post.slug}`),
     category: 'SEO Blog',
@@ -112,37 +133,36 @@ export function getLiveSiteRoutes(): SiteRouteEntry[] {
     indexed: true,
     primaryKeyword: post.primaryKeyword,
     relatedKeywords: post.relatedKeywords,
-    metaDescription: post.metaDescription,
+    metaDescription: ensureBrandInDescription(post.metaDescription),
     updatedAt: post.updatedAt,
   }));
 
   const seoFeeds: SiteRouteEntry[] = [
     {
       id: 'seo-sitemap',
-      title: 'Dynamic XML Sitemap',
+      title: 'Dynamic XML Sitemap | Noida Estate Journal',
       slug: '/sitemap.xml',
       fullUrl: getCanonicalUrl('/sitemap.xml'),
       category: 'SEO Feed',
       status: 'Live',
       indexed: true,
-      metaDescription:
-        'Auto-updating XML sitemap registering all core pages, blog slugs, and hero images.',
+      metaDescription: `Auto-updating XML sitemap on Noida Estate Journal registering all ${allPosts.length + corePages.length} live URLs and editorial hero images.`,
       updatedAt: latestPostUpdate,
     },
     {
       id: 'seo-robots',
-      title: 'Crawler Directives (robots.txt)',
+      title: 'Crawler Directives (robots.txt) | Noida Estate Journal',
       slug: '/robots.txt',
       fullUrl: getCanonicalUrl('/robots.txt'),
       category: 'SEO Feed',
       status: 'Live',
       indexed: true,
-      metaDescription: `User-Agent: * · Allow: / · Sitemap: ${SITE_CONFIG.url}/sitemap.xml`,
+      metaDescription: `User-Agent: * · Allow: / · Sitemap: ${SITE_CONFIG.url}/sitemap.xml — Noida Estate Journal.`,
       updatedAt: latestPostUpdate,
     },
     {
       id: 'seo-manifest',
-      title: 'Web App Manifest (Site Name & Icons)',
+      title: 'Web App Manifest (Site Name & Icons) | Noida Estate Journal',
       slug: '/manifest.webmanifest',
       fullUrl: getCanonicalUrl('/manifest.webmanifest'),
       category: 'SEO Feed',
@@ -153,5 +173,29 @@ export function getLiveSiteRoutes(): SiteRouteEntry[] {
     },
   ];
 
-  return [...blogEntries, ...corePages, ...seoFeeds];
+  cachedRoutes = [...blogEntries, ...corePages, ...seoFeeds];
+  return cachedRoutes;
+}
+
+export function filterLiveSiteRoutes(params: {
+  category?: string;
+  search?: string;
+}): SiteRouteEntry[] {
+  const routes = getLiveSiteRoutes();
+  const category = params.category || 'All';
+  const q = (params.search || '').trim().toLowerCase();
+
+  return routes.filter((route) => {
+    if (category !== 'All' && route.category !== category) {
+      return false;
+    }
+    if (!q) return true;
+    return (
+      route.title.toLowerCase().includes(q) ||
+      route.slug.toLowerCase().includes(q) ||
+      route.fullUrl.toLowerCase().includes(q) ||
+      (route.primaryKeyword?.toLowerCase().includes(q) ?? false) ||
+      route.metaDescription.toLowerCase().includes(q)
+    );
+  });
 }

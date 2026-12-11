@@ -1,6 +1,29 @@
 import type { Metadata } from 'next';
-import type { BlogPost } from '@/lib/blog-posts';
+import type { BlogPost } from '@/lib/blog-types';
 import { getCanonicalUrl, SITE_CONFIG } from '@/lib/site-config';
+
+export function ensureBrandInTitle(title: string): string {
+  const brand = SITE_CONFIG.name;
+  if (title.toLowerCase().includes(brand.toLowerCase())) {
+    return title;
+  }
+  return `${title} | ${brand}`;
+}
+
+export function ensureBrandInDescription(description: string): string {
+  const brand = SITE_CONFIG.name;
+  if (description.toLowerCase().includes(brand.toLowerCase())) {
+    return description;
+  }
+  const trimmed = description.trim().replace(/[.\s]+$/, '');
+  const suffix = ` — ${brand}.`;
+  if (trimmed.length + suffix.length <= 165) {
+    return `${trimmed}${suffix}`;
+  }
+  const maxBase = Math.max(80, 165 - suffix.length);
+  const clipped = trimmed.slice(0, maxBase).replace(/\s+\S*$/, '');
+  return `${clipped}${suffix}`;
+}
 
 export const DEFAULT_ROBOTS_DIRECTIVES: Metadata['robots'] = {
   index: true,
@@ -33,11 +56,18 @@ export function buildPageMetadata({
   const fullImageUrl = image.startsWith('http')
     ? image
     : `${SITE_CONFIG.url}${image}`;
+  const brandedTitle = ensureBrandInTitle(title);
+  const brandedDescription = ensureBrandInDescription(description);
+  const mergedKeywords = Array.from(
+    new Set([...(keywords ?? []), SITE_CONFIG.name])
+  );
 
   return {
-    title,
-    description,
-    keywords,
+    title: {
+      absolute: brandedTitle,
+    },
+    description: brandedDescription,
+    keywords: mergedKeywords,
     alternates: {
       canonical,
     },
@@ -47,21 +77,21 @@ export function buildPageMetadata({
       locale: 'en_IN',
       url: canonical,
       siteName: SITE_CONFIG.name,
-      title: `${title} | ${SITE_CONFIG.name}`,
-      description,
+      title: brandedTitle,
+      description: brandedDescription,
       images: [
         {
           url: fullImageUrl,
           width: 1200,
           height: 675,
-          alt: title,
+          alt: brandedTitle,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${title} | ${SITE_CONFIG.name}`,
-      description,
+      title: brandedTitle,
+      description: brandedDescription,
       images: [fullImageUrl],
     },
   };
@@ -72,13 +102,18 @@ export function buildBlogPostMetadata(post: BlogPost): Metadata {
   const fullImageUrl = post.heroImage.startsWith('http')
     ? post.heroImage
     : `${SITE_CONFIG.url}${post.heroImage}`;
+  const brandedTitle = ensureBrandInTitle(post.metaTitle);
+  const brandedDescription = ensureBrandInDescription(post.metaDescription);
+  const mergedKeywords = Array.from(
+    new Set([post.primaryKeyword, ...post.relatedKeywords, SITE_CONFIG.name])
+  );
 
   return {
     title: {
-      absolute: post.metaTitle,
+      absolute: brandedTitle,
     },
-    description: post.metaDescription,
-    keywords: [post.primaryKeyword, ...post.relatedKeywords],
+    description: brandedDescription,
+    keywords: mergedKeywords,
     authors: [{ name: post.author.name }],
     alternates: {
       canonical,
@@ -89,12 +124,12 @@ export function buildBlogPostMetadata(post: BlogPost): Metadata {
       locale: 'en_IN',
       url: canonical,
       siteName: SITE_CONFIG.name,
-      title: post.metaTitle,
-      description: post.metaDescription,
+      title: brandedTitle,
+      description: brandedDescription,
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
       section: post.category,
-      tags: [post.primaryKeyword, ...post.relatedKeywords],
+      tags: mergedKeywords,
       authors: [post.author.name],
       images: [
         {
@@ -107,8 +142,8 @@ export function buildBlogPostMetadata(post: BlogPost): Metadata {
     },
     twitter: {
       card: 'summary_large_image',
-      title: post.metaTitle,
-      description: post.metaDescription,
+      title: brandedTitle,
+      description: brandedDescription,
       images: [fullImageUrl],
     },
   };

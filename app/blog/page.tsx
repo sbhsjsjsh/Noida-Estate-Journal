@@ -1,45 +1,57 @@
-import { BLOG_POSTS } from '@/lib/blog-posts';
+import { getAllPostSummaries } from '@/lib/blog-posts';
 import { buildPageMetadata } from '@/lib/seo';
 import BlogArchiveClient from '@/components/BlogArchiveClient';
 import BuyerEnquiryForm from '@/components/BuyerEnquiryForm';
 
 export const metadata = buildPageMetadata({
-  title: 'Noida Real Estate Guides & Property Blog',
+  title: '3,000+ Noida Real Estate Guides & Sector Reports',
   description:
-    'Browse verified Noida real estate SEO guides covering Sector 150 luxury flats, Greater Noida West 3 BHK resale, YEIDA plots near Jewar Airport, and UP RERA checks.',
+    'Browse 3,010 verified Noida real estate SEO guides on Noida Estate Journal covering 60 Noida, Greater Noida West & YEIDA sectors, 2026 rates, plots, and UP RERA.',
   path: '/blog',
   keywords: [
     'Noida real estate blog',
     'Noida property guides',
+    'Noida Estate Journal',
     'Sector 150 Noida flats',
     'Greater Noida West 3 BHK',
     'YEIDA plots Jewar Airport',
   ],
 });
 
+const INITIAL_PAGE_SIZE = 24;
+
 export default function BlogIndexPage() {
+  const allSummaries = getAllPostSummaries();
+  const initialPosts = allSummaries.slice(0, INITIAL_PAGE_SIZE);
+
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
       <div className="max-w-3xl pb-8">
         <p className="text-xs font-medium text-[#14532D]">
-          Noida Property Research Index
+          Noida Estate Journal · {allSummaries.length.toLocaleString('en-IN')}{' '}
+          Published Research Guides
         </p>
         <h1 className="mt-2 font-serif text-[clamp(2rem,3.6vw,3rem)] font-medium leading-[1.12] tracking-tight text-[#111315]">
-          Noida Real Estate Guides &amp; Corridor Reports
+          Noida Real Estate Guides &amp; Sector Reports
         </h1>
         <p className="mt-3 text-base leading-relaxed text-[#525860]">
-          Every guide focuses on a specific Noida micro-market or legal topic
-          with verified rate tables, UP RERA checkpoints, and direct buyer
+          Search across {allSummaries.length.toLocaleString('en-IN')} structured
+          buyer guides covering 60 Noida, Greater Noida West, and YEIDA sectors—
+          each with 2026 rate tables, Authority registry checks, and direct
           advisory.
         </p>
       </div>
 
-      <BlogArchiveClient posts={BLOG_POSTS} />
+      <BlogArchiveClient
+        initialPosts={initialPosts}
+        totalAll={allSummaries.length}
+        pageSize={INITIAL_PAGE_SIZE}
+      />
 
       <div className="mt-16">
         <BuyerEnquiryForm
           heading="Looking for a Specific Noida Project or Sector?"
-          description="Tell us the project name, sector, or budget range you are evaluating and receive a verified comparison brief."
+          description="Tell us the project name, sector, or budget range you are evaluating and receive a verified comparison brief from Noida Estate Journal."
           sourceSlug="blog-index"
         />
       </div>

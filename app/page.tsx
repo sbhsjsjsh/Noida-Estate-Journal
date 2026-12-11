@@ -1,6 +1,10 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { BLOG_POSTS, formatDisplayDate } from '@/lib/blog-posts';
+import {
+  BLOG_POSTS,
+  formatDisplayDate,
+  getTotalBlogPostCount,
+} from '@/lib/blog-posts';
 import { SITE_CONFIG } from '@/lib/site-config';
 import EditorialImage from '@/components/EditorialImage';
 import BuyerEnquiryForm from '@/components/BuyerEnquiryForm';
@@ -32,6 +36,7 @@ export default function HomePage() {
   const leadPost = BLOG_POSTS[0];
   const secondaryPosts = BLOG_POSTS.slice(1, 4);
   const allArchivePosts = BLOG_POSTS;
+  const totalLiveGuides = getTotalBlogPostCount();
 
   const websiteJsonLd = {
     '@context': 'https://schema.org',
@@ -223,18 +228,21 @@ export default function HomePage() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E5E5E2]">
           <div>
             <p className="text-xs font-medium text-[#14532D]">
-              02. Research Archive
+              02. Research Archive · {totalLiveGuides.toLocaleString('en-IN')}{' '}
+              Live Guides Across 60 Sectors
             </p>
             <h2 className="mt-1.5 font-serif text-2xl sm:text-3xl font-medium tracking-tight text-[#111315]">
-              All Published Noida Real Estate Guides
+              Featured Pillar Guides &amp; Full Sector Library
             </h2>
           </div>
           <Link
-            href="/market-rates"
+            href="/blog"
             prefetch={false}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#111315] hover:text-[#14532D] whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#14532D] hover:text-[#0F3F22] whitespace-nowrap"
           >
-            <span>Compare 2026 Sector Rates</span>
+            <span>
+              Browse All {totalLiveGuides.toLocaleString('en-IN')} Guides
+            </span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>
@@ -288,6 +296,25 @@ export default function HomePage() {
               </div>
             </article>
           ))}
+        </div>
+
+        <div className="mt-8 pt-6 border-t border-[#E5E5E2] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p className="text-sm text-[#525860]">
+            Explore all{' '}
+            <span className="font-mono tabular-nums font-semibold text-[#111315]">
+              {totalLiveGuides.toLocaleString('en-IN')}
+            </span>{' '}
+            search-intent Noida real estate guides covering 60 sectors across
+            Central Noida, Expressway, Greater Noida West, and YEIDA.
+          </p>
+          <Link
+            href="/blog"
+            prefetch={false}
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-md bg-[#14532D] hover:bg-[#0F3F22] text-sm font-medium text-white transition-colors whitespace-nowrap shrink-0"
+          >
+            <span>Open Complete 3,000+ Directory</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
