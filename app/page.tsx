@@ -229,7 +229,7 @@ export default function HomePage() {
           <div>
             <p className="text-xs font-medium text-[#14532D]">
               02. Research Archive · {totalLiveGuides.toLocaleString('en-IN')}{' '}
-              Live Guides Across 60 Sectors
+              Live Guides Across 100 Sectors
             </p>
             <h2 className="mt-1.5 font-serif text-2xl sm:text-3xl font-medium tracking-tight text-[#111315]">
               Featured Pillar Guides &amp; Full Sector Library

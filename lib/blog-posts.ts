@@ -7,6 +7,13 @@ import type {
   BlogPostSummary,
 } from '@/lib/blog-types';
 import {
+  getAllInfoSlugs,
+  getInfoPostBySlug,
+  getRelatedInfoSummaries,
+  INFO_POST_SUMMARIES,
+  isInfoSlug,
+} from '@/lib/info-engine';
+import {
   getAllPseoSlugs,
   getPseoPostBySlug,
   getRelatedPseoSummaries,
@@ -1477,6 +1484,7 @@ const PILLAR_SUMMARIES: BlogPostSummary[] = BLOG_POSTS.map((post) => ({
 
 const ALL_POST_SUMMARIES: BlogPostSummary[] = [
   ...PILLAR_SUMMARIES,
+  ...INFO_POST_SUMMARIES,
   ...PSEO_POST_SUMMARIES,
 ];
 
@@ -1497,17 +1505,26 @@ export function getPostBySlug(slug: string): BlogPost | undefined {
       metaDescription: ensureBrandInDescription(pillar.metaDescription),
     };
   }
+  const infoPost = getInfoPostBySlug(slug);
+  if (infoPost) return infoPost;
   return getPseoPostBySlug(slug);
 }
 
 export function getAllSlugs(): string[] {
-  return [...BLOG_POSTS.map((post) => post.slug), ...getAllPseoSlugs()];
+  return [
+    ...BLOG_POSTS.map((post) => post.slug),
+    ...getAllInfoSlugs(),
+    ...getAllPseoSlugs(),
+  ];
 }
 
 export function getRelatedPosts(
   currentSlug: string,
-  limit = 3
+  limit = 6
 ): BlogPostSummary[] {
+  if (isInfoSlug(currentSlug)) {
+    return getRelatedInfoSummaries(currentSlug, limit);
+  }
   if (!PILLAR_BY_SLUG.has(currentSlug)) {
     return getRelatedPseoSummaries(currentSlug, limit);
   }

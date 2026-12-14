@@ -4,17 +4,17 @@ import BlogArchiveClient from '@/components/BlogArchiveClient';
 import BuyerEnquiryForm from '@/components/BuyerEnquiryForm';
 
 export const metadata = buildPageMetadata({
-  title: '3,000+ Noida Real Estate Guides & Sector Reports',
+  title: '8,000+ Noida Real Estate Guides & Informational Reports',
   description:
-    'Browse 3,010 verified Noida real estate SEO guides on Noida Estate Journal covering 60 Noida, Greater Noida West & YEIDA sectors, 2026 rates, plots, and UP RERA.',
+    'Browse 8,010 verified Noida real estate SEO & informational guides on Noida Estate Journal across 100 Noida, Greater Noida & YEIDA sectors, 2026 rates & RERA.',
   path: '/blog',
   keywords: [
     'Noida real estate blog',
     'Noida property guides',
     'Noida Estate Journal',
+    'Noida real estate informational guides',
     'Sector 150 Noida flats',
-    'Greater Noida West 3 BHK',
-    'YEIDA plots Jewar Airport',
+    'UP RERA verification Noida',
   ],
 });
 
@@ -29,16 +29,16 @@ export default function BlogIndexPage() {
       <div className="max-w-3xl pb-8">
         <p className="text-xs font-medium text-[#14532D]">
           Noida Estate Journal · {allSummaries.length.toLocaleString('en-IN')}{' '}
-          Published Research Guides
+          Published Research &amp; Informational Guides
         </p>
         <h1 className="mt-2 font-serif text-[clamp(2rem,3.6vw,3rem)] font-medium leading-[1.12] tracking-tight text-[#111315]">
-          Noida Real Estate Guides &amp; Sector Reports
+          Noida Real Estate Guides &amp; Informational Library
         </h1>
         <p className="mt-3 text-base leading-relaxed text-[#525860]">
           Search across {allSummaries.length.toLocaleString('en-IN')} structured
-          buyer guides covering 60 Noida, Greater Noida West, and YEIDA sectors—
-          each with 2026 rate tables, Authority registry checks, and direct
-          advisory.
+          buyer and informational guides covering 100 Noida, Greater Noida, and
+          YEIDA sectors—each with direct answers, 2026 rate tables, Authority
+          registry rules, and FAQs.
         </p>
       </div>
 

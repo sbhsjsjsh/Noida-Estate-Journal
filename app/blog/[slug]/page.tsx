@@ -49,7 +49,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     notFound();
   }
 
-  const relatedPosts = getRelatedPosts(post.slug, 3);
+  const relatedPosts = getRelatedPosts(post.slug, 6);
   const {
     article: articleJsonLd,
     faq: faqJsonLd,
@@ -368,13 +368,23 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 Related Noida Real Estate Guides
               </h2>
             </div>
-            <Link
-              href="/blog"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#111315] hover:text-[#14532D] whitespace-nowrap"
-            >
-              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-              <span>All Guides</span>
-            </Link>
+            <div className="flex items-center gap-4">
+              <Link
+                href="/directory"
+                prefetch={false}
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#525860] hover:text-[#14532D] whitespace-nowrap"
+              >
+                <span>Full Index</span>
+              </Link>
+              <Link
+                href="/blog"
+                prefetch={false}
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#111315] hover:text-[#14532D] whitespace-nowrap"
+              >
+                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                <span>All Guides</span>
+              </Link>
+            </div>
           </div>
 
           <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-8">

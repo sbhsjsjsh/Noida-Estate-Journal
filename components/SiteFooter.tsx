@@ -31,7 +31,16 @@ export default function SiteFooter() {
             <ul className="space-y-2.5 text-sm text-[#525860]">
               <li>
                 <Link href="/blog" className="hover:text-[#14532D] transition-colors">
-                  All SEO Guides
+                  All SEO Guides (8,010)
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/directory"
+                  prefetch={false}
+                  className="hover:text-[#14532D] transition-colors"
+                >
+                  HTML Guide Index
                 </Link>
               </li>
               <li>
@@ -81,7 +90,15 @@ export default function SiteFooter() {
           <p>
             © {new Date().getFullYear()} {SITE_CONFIG.name}. {SITE_CONFIG.reraNotice}
           </p>
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <Link
+              href="/directory"
+              prefetch={false}
+              className="hover:text-[#111315] transition-colors whitespace-nowrap"
+            >
+              HTML Directory
+            </Link>
+            <span aria-hidden="true">·</span>
             <a
               href="/sitemap.xml"
               target="_blank"

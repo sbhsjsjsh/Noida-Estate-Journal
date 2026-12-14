@@ -44,7 +44,7 @@ export function getLiveSiteRoutes(): SiteRouteEntry[] {
     {
       id: 'core-blog',
       title: ensureBrandInTitle(
-        '3,000+ Noida Real Estate Guides & Sector Reports'
+        '8,000+ Noida Real Estate Guides, How-To Manuals & Sector Reports'
       ),
       slug: '/blog',
       fullUrl: getCanonicalUrl('/blog'),
@@ -53,7 +53,23 @@ export function getLiveSiteRoutes(): SiteRouteEntry[] {
       indexed: true,
       primaryKeyword: 'Noida real estate blog',
       metaDescription: ensureBrandInDescription(
-        'Browse 3,010 verified Noida real estate SEO guides on Noida Estate Journal covering 60 Noida, Greater Noida West & YEIDA sectors, 2026 rates, plots, and UP RERA.'
+        'Browse 8,010 verified Noida real estate informational & buyer guides on Noida Estate Journal covering 100 Noida, Greater Noida & YEIDA sectors, registry, and UP RERA.'
+      ),
+      updatedAt: latestPostUpdate,
+    },
+    {
+      id: 'core-directory',
+      title: ensureBrandInTitle(
+        'HTML Guide Directory: 8,000+ Noida Real Estate SEO Articles'
+      ),
+      slug: '/directory',
+      fullUrl: getCanonicalUrl('/directory'),
+      category: 'Core Page',
+      status: 'Live',
+      indexed: true,
+      primaryKeyword: 'Noida real estate directory',
+      metaDescription: ensureBrandInDescription(
+        'Browse the complete crawlable HTML index of 8,010 Noida real estate informational, legal, RERA, and sector guides on Noida Estate Journal.'
       ),
       updatedAt: latestPostUpdate,
     },
@@ -146,7 +162,7 @@ export function getLiveSiteRoutes(): SiteRouteEntry[] {
       category: 'SEO Feed',
       status: 'Live',
       indexed: true,
-      metaDescription: `Auto-updating XML sitemap on Noida Estate Journal registering all ${allPosts.length + corePages.length} live URLs and editorial hero images.`,
+      metaDescription: `Auto-updating XML sitemap on Noida Estate Journal registering all ${allPosts.length + corePages.length + Math.ceil(allPosts.length / 100)} live URLs including 81 crawl directory hubs and 8,010 SEO guides.`,
       updatedAt: latestPostUpdate,
     },
     {
