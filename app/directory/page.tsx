@@ -8,9 +8,9 @@ import { buildPageMetadata } from '@/lib/seo';
 export const revalidate = 86400;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'HTML Guide Directory: 8,000+ Noida Real Estate SEO Articles',
+  title: 'HTML Guide Directory: 22,500+ Noida Real Estate SEO Articles',
   description:
-    'Browse the complete crawlable HTML index of 8,010 Noida real estate informational, legal, RERA, and sector guides on Noida Estate Journal.',
+    'Browse the complete crawlable HTML index of 22,510 Noida real estate informational, legal, RERA, and sector guides on Noida Estate Journal.',
   path: '/directory',
   keywords: [
     'Noida real estate directory',

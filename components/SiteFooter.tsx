@@ -31,7 +31,7 @@ export default function SiteFooter() {
             <ul className="space-y-2.5 text-sm text-[#525860]">
               <li>
                 <Link href="/blog" className="hover:text-[#14532D] transition-colors">
-                  All SEO Guides (8,010)
+                  All SEO Guides (22,510)
                 </Link>
               </li>
               <li>

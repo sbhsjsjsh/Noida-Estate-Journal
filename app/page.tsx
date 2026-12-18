@@ -229,7 +229,7 @@ export default function HomePage() {
           <div>
             <p className="text-xs font-medium text-[#14532D]">
               02. Research Archive · {totalLiveGuides.toLocaleString('en-IN')}{' '}
-              Live Guides Across 100 Sectors
+              Live Guides Across 150 Sectors
             </p>
             <h2 className="mt-1.5 font-serif text-2xl sm:text-3xl font-medium tracking-tight text-[#111315]">
               Featured Pillar Guides &amp; Full Sector Library
@@ -304,17 +304,26 @@ export default function HomePage() {
             <span className="font-mono tabular-nums font-semibold text-[#111315]">
               {totalLiveGuides.toLocaleString('en-IN')}
             </span>{' '}
-            search-intent Noida real estate guides covering 60 sectors across
+            search-intent &amp; informational Noida real estate guides covering 150 sectors across
             Central Noida, Expressway, Greater Noida West, and YEIDA.
           </p>
-          <Link
-            href="/blog"
-            prefetch={false}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-md bg-[#14532D] hover:bg-[#0F3F22] text-sm font-medium text-white transition-colors whitespace-nowrap shrink-0"
-          >
-            <span>Open Complete 3,000+ Directory</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <Link
+              href="/directory"
+              prefetch={false}
+              className="inline-flex items-center justify-center px-4 py-2.5 min-h-[44px] rounded-md border border-[#E5E5E2] hover:border-[#14532D] text-sm font-medium text-[#111315] hover:text-[#14532D] transition-colors whitespace-nowrap"
+            >
+              HTML Sitemap Index
+            </Link>
+            <Link
+              href="/blog"
+              prefetch={false}
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-md bg-[#14532D] hover:bg-[#0F3F22] text-sm font-medium text-white transition-colors whitespace-nowrap"
+            >
+              <span>Open Complete {totalLiveGuides.toLocaleString('en-IN')} Directory</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 

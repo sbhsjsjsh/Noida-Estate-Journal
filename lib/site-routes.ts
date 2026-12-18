@@ -44,7 +44,7 @@ export function getLiveSiteRoutes(): SiteRouteEntry[] {
     {
       id: 'core-blog',
       title: ensureBrandInTitle(
-        '8,000+ Noida Real Estate Guides, How-To Manuals & Sector Reports'
+        '22,500+ Noida Real Estate Guides & Informational Reports'
       ),
       slug: '/blog',
       fullUrl: getCanonicalUrl('/blog'),
@@ -53,14 +53,14 @@ export function getLiveSiteRoutes(): SiteRouteEntry[] {
       indexed: true,
       primaryKeyword: 'Noida real estate blog',
       metaDescription: ensureBrandInDescription(
-        'Browse 8,010 verified Noida real estate informational & buyer guides on Noida Estate Journal covering 100 Noida, Greater Noida & YEIDA sectors, registry, and UP RERA.'
+        'Browse 22,510 verified Noida real estate SEO & informational guides on Noida Estate Journal across 150 Noida, Greater Noida & YEIDA sectors, 2026 rates & RERA.'
       ),
       updatedAt: latestPostUpdate,
     },
     {
       id: 'core-directory',
       title: ensureBrandInTitle(
-        'HTML Guide Directory: 8,000+ Noida Real Estate SEO Articles'
+        'HTML Guide Directory: 22,500+ Noida Real Estate SEO Articles'
       ),
       slug: '/directory',
       fullUrl: getCanonicalUrl('/directory'),
@@ -69,7 +69,7 @@ export function getLiveSiteRoutes(): SiteRouteEntry[] {
       indexed: true,
       primaryKeyword: 'Noida real estate directory',
       metaDescription: ensureBrandInDescription(
-        'Browse the complete crawlable HTML index of 8,010 Noida real estate informational, legal, RERA, and sector guides on Noida Estate Journal.'
+        'Browse the complete crawlable HTML index of 22,510 Noida real estate informational, legal, RERA, and sector guides on Noida Estate Journal.'
       ),
       updatedAt: latestPostUpdate,
     },
@@ -162,7 +162,7 @@ export function getLiveSiteRoutes(): SiteRouteEntry[] {
       category: 'SEO Feed',
       status: 'Live',
       indexed: true,
-      metaDescription: `Auto-updating XML sitemap on Noida Estate Journal registering all ${allPosts.length + corePages.length + Math.ceil(allPosts.length / 100)} live URLs including 81 crawl directory hubs and 8,010 SEO guides.`,
+      metaDescription: `Auto-updating XML sitemap on Noida Estate Journal registering all ${allPosts.length + corePages.length + Math.ceil(allPosts.length / 100)} live URLs including ${Math.ceil(allPosts.length / 100)} crawl directory hubs and ${allPosts.length.toLocaleString('en-IN')} SEO guides.`,
       updatedAt: latestPostUpdate,
     },
     {

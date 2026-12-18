@@ -4,9 +4,9 @@ import BlogArchiveClient from '@/components/BlogArchiveClient';
 import BuyerEnquiryForm from '@/components/BuyerEnquiryForm';
 
 export const metadata = buildPageMetadata({
-  title: '8,000+ Noida Real Estate Guides & Informational Reports',
+  title: '22,500+ Noida Real Estate Guides & Informational Reports',
   description:
-    'Browse 8,010 verified Noida real estate SEO & informational guides on Noida Estate Journal across 100 Noida, Greater Noida & YEIDA sectors, 2026 rates & RERA.',
+    'Browse 22,510 verified Noida real estate SEO & informational guides on Noida Estate Journal across 150 Noida, Greater Noida & YEIDA sectors, 2026 rates & RERA.',
   path: '/blog',
   keywords: [
     'Noida real estate blog',
@@ -36,7 +36,7 @@ export default function BlogIndexPage() {
         </h1>
         <p className="mt-3 text-base leading-relaxed text-[#525860]">
           Search across {allSummaries.length.toLocaleString('en-IN')} structured
-          buyer and informational guides covering 100 Noida, Greater Noida, and
+          buyer and informational guides covering 150 Noida, Greater Noida, and
           YEIDA sectors—each with direct answers, 2026 rate tables, Authority
           registry rules, and FAQs.
         </p>

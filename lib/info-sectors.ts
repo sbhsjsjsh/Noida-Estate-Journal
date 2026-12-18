@@ -1,3 +1,4 @@
+import { EXTRA_SECTORS_WAVE_2 } from '@/lib/more-sectors';
 import { PSEO_SECTORS, type PseoSector } from '@/lib/pseo-sectors';
 
 /**
@@ -1136,4 +1137,5 @@ export const EXTRA_INFO_SECTORS: PseoSector[] = [
 export const ALL_INFO_SECTORS: PseoSector[] = [
   ...PSEO_SECTORS,
   ...EXTRA_INFO_SECTORS,
+  ...EXTRA_SECTORS_WAVE_2,
 ];

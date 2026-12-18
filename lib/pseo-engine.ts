@@ -4,8 +4,9 @@ import type {
   BlogPost,
   BlogPostSummary,
 } from '@/lib/blog-types';
+import { ALL_INFO_SECTORS } from '@/lib/info-sectors';
 import { PSEO_INTENTS, type PseoIntentTemplate } from '@/lib/pseo-intents';
-import { PSEO_SECTORS, type PseoSector } from '@/lib/pseo-sectors';
+import type { PseoSector } from '@/lib/pseo-sectors';
 import { SITE_CONFIG } from '@/lib/site-config';
 
 const BRAND = SITE_CONFIG.name; // "Noida Estate Journal"
@@ -28,6 +29,8 @@ const RESERVED_PILLAR_SLUGS = new Set<string>([
 
 interface PseoRecord {
   slug: string;
+  sectorIdx: number;
+  intentIdx: number;
   sector: PseoSector;
   intent: PseoIntentTemplate;
   hash: number;
@@ -140,8 +143,10 @@ function createIndex(): {
   const bySlug = new Map<string, PseoRecord>();
   const summaries: BlogPostSummary[] = [];
 
-  for (const sector of PSEO_SECTORS) {
-    for (const intent of PSEO_INTENTS) {
+  for (let sIdx = 0; sIdx < ALL_INFO_SECTORS.length; sIdx += 1) {
+    const sector = ALL_INFO_SECTORS[sIdx];
+    for (let iIdx = 0; iIdx < PSEO_INTENTS.length; iIdx += 1) {
+      const intent = PSEO_INTENTS[iIdx];
       let slug = intent.slugPattern.replace('{sector}', sector.slugPart);
       if (RESERVED_PILLAR_SLUGS.has(slug) || bySlug.has(slug)) {
         slug = `${slug}-2026-guide`;
@@ -157,7 +162,7 @@ function createIndex(): {
       const h1 = intent.h1Pattern.replace('{sector}', sector.name);
       const excerpt = buildExcerpt(sector, intent);
       const publishedAt = buildDateForRecord(hash);
-      const updatedAt = '2026-12-11';
+      const updatedAt = '2026-12-17';
       const heroImage = resolveHeroImage(sector, intent);
       const relatedKeywords = [
         `${sector.name} property rates 2026`,
@@ -188,6 +193,8 @@ function createIndex(): {
 
       const record: PseoRecord = {
         slug,
+        sectorIdx: sIdx,
+        intentIdx: iIdx,
         sector,
         intent,
         hash,
@@ -488,32 +495,40 @@ export function getPseoPostBySlug(slug: string): BlogPost | undefined {
 
 export function getRelatedPseoSummaries(
   currentSlug: string,
-  limit = 3
+  limit = 6
 ): BlogPostSummary[] {
   const current = PSEO_INDEX.bySlug.get(currentSlug);
   if (!current) {
     return PSEO_INDEX.summaries.slice(0, limit);
   }
 
-  // Pick same-sector different-intent guides first for strong internal SEO topic clustering
+  // O(1) slice of sibling intents in same sector + same intent in sibling sectors
   const sameSector: BlogPostSummary[] = [];
   const sameIntentDifferentSector: BlogPostSummary[] = [];
 
-  for (const rec of PSEO_INDEX.records) {
-    if (rec.slug === currentSlug) continue;
-    if (rec.sector.id === current.sector.id && sameSector.length < 2) {
+  const totalIntents = PSEO_INTENTS.length;
+  const sectorBase = current.sectorIdx * totalIntents;
+
+  for (let offset = 1; offset <= 4; offset += 1) {
+    const idx = sectorBase + ((current.intentIdx + offset) % totalIntents);
+    const rec = PSEO_INDEX.records[idx];
+    if (rec && rec.slug !== currentSlug) {
       sameSector.push(rec.summary);
-    } else if (
-      rec.intent.id === current.intent.id &&
-      rec.sector.corridor === current.sector.corridor &&
-      sameIntentDifferentSector.length < 2
-    ) {
-      sameIntentDifferentSector.push(rec.summary);
-    }
-    if (sameSector.length >= 2 && sameIntentDifferentSector.length >= 1) {
-      break;
     }
   }
 
-  return [...sameSector, ...sameIntentDifferentSector].slice(0, limit);
+  const totalSectors = ALL_INFO_SECTORS.length;
+  for (let sOffset = 1; sOffset <= 3; sOffset += 1) {
+    const nextSector = (current.sectorIdx + sOffset) % totalSectors;
+    const idx = nextSector * totalIntents + current.intentIdx;
+    const rec = PSEO_INDEX.records[idx];
+    if (rec && rec.slug !== currentSlug) {
+      sameIntentDifferentSector.push(rec.summary);
+    }
+  }
+
+  return [...sameSector.slice(0, 4), ...sameIntentDifferentSector.slice(0, 2)].slice(
+    0,
+    limit
+  );
 }

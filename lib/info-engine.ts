@@ -5,12 +5,17 @@ import type {
   BlogPost,
   BlogPostSummary,
 } from '@/lib/blog-types';
+import { EXTRA_INFO_INTENTS } from '@/lib/extra-info-intents';
 import { INFO_INTENTS, type InfoIntentTemplate } from '@/lib/info-intents';
 import { ALL_INFO_SECTORS } from '@/lib/info-sectors';
 import type { PseoSector } from '@/lib/pseo-sectors';
 import { SITE_CONFIG } from '@/lib/site-config';
 
 const BRAND = SITE_CONFIG.name; // "Noida Estate Journal"
+const ALL_INFO_INTENTS: InfoIntentTemplate[] = [
+  ...INFO_INTENTS,
+  ...EXTRA_INFO_INTENTS,
+];
 
 interface InfoRecord {
   slug: string;
@@ -42,6 +47,7 @@ function fillTemplate(template: string, sector: PseoSector): string {
     .replaceAll('{short}', sector.shortName)
     .replaceAll('{authority}', sector.authority)
     .replaceAll('{metro}', `${sector.nearestMetro} (${sector.metroDistance})`)
+    .replaceAll('{pin}', sector.pinCode)
     .replaceAll('{rate}', rate);
 }
 
@@ -107,8 +113,8 @@ function createInfoIndex(): {
 
   for (let sIdx = 0; sIdx < ALL_INFO_SECTORS.length; sIdx += 1) {
     const sector = ALL_INFO_SECTORS[sIdx];
-    for (let iIdx = 0; iIdx < INFO_INTENTS.length; iIdx += 1) {
-      const intent = INFO_INTENTS[iIdx];
+    for (let iIdx = 0; iIdx < ALL_INFO_INTENTS.length; iIdx += 1) {
+      const intent = ALL_INFO_INTENTS[iIdx];
       let slug = intent.slugPattern.replaceAll('{sector}', sector.slugPart);
       if (bySlug.has(slug)) {
         slug = `${slug}-guide`;
@@ -120,7 +126,7 @@ function createInfoIndex(): {
       const metaDescription = buildInfoMetaDescription(sector, intent, hash);
       const h1 = fillTemplate(intent.h1Pattern, sector);
       const publishedAt = buildDateForInfo(hash);
-      const updatedAt = '2026-12-14';
+      const updatedAt = '2026-12-17';
       const heroImage = resolveInfoHeroImage(sector, intent);
 
       const summary: BlogPostSummary = {
@@ -420,7 +426,7 @@ export function getInfoPostBySlug(slug: string): BlogPost | undefined {
   if (!record) return undefined;
 
   const sector = ALL_INFO_SECTORS[record.sectorIdx];
-  const intent = INFO_INTENTS[record.intentIdx];
+  const intent = ALL_INFO_INTENTS[record.intentIdx];
   const { summary, publishedAt, updatedAt } = record;
   const primaryKeyword = summary.primaryKeyword;
 
@@ -479,7 +485,7 @@ export function getRelatedInfoSummaries(
   const sameSector: BlogPostSummary[] = [];
   const sameIntent: BlogPostSummary[] = [];
 
-  const totalIntents = INFO_INTENTS.length;
+  const totalIntents = ALL_INFO_INTENTS.length;
   const sectorBase = current.sectorIdx * totalIntents;
 
   // O(1) slice of sibling informational guides in the exact same sector

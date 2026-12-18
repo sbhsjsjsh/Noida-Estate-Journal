@@ -122,7 +122,7 @@ export default function DirectoryIndexView({
           <p className="mt-4 text-base text-[#525860] leading-relaxed max-w-3xl">
             Pure server-rendered HTML index of all {totalGuides.toLocaleString('en-IN')}{' '}
             informational, legal, RERA, livability, and sector buyer guides published on{' '}
-            {SITE_CONFIG.name} across 100 Noida, Greater Noida, and YEIDA micro-markets.
+            {SITE_CONFIG.name} across 150 Noida, Greater Noida, and YEIDA micro-markets.
           </p>
 
           <div className="mt-6 pt-5 border-t border-[#E5E5E2] flex flex-wrap items-center justify-between gap-4 text-sm">
